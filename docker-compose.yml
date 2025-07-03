@@ -35,7 +35,11 @@ services:
     container_name: pokes-frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "4200:4200" # Mappe le port 4200 du conteneur au port 4200 de l'hôte
+    volumes:
+      - ./FrontSable:/app # Monte votre dossier local FrontSable dans /app du conteneur
+      - /app/node_modules # Exclut node_modules du montage pour éviter des problèmes
+    command: npm start -- --host 0.0.0.0 --poll 2000 # Lance le serveur de dev Angular avec détection des changements
 
   jenkins:
     build:
