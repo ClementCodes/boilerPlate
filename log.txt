@@ -1,0 +1,290 @@
+$   docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED             STATUS         PORTS     NAMES
+8eeb1e3b3a7a   648b6ee81534   "/docker-entrypoint.…"   9 minutes ago       Up 9 minutes   80/tcp    tender_sammet
+18c1c0815673   83bcbafe0ed4   "/docker-entrypoint.…"   About an hour ago   Up 4 minutes   80/tcp    eager_swirles
+
+mrdom@Cl▒ment MINGW64 ~/Documents/WorkSpaces/pokes (develop)
+$   docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED             STATUS          PORTS     NAMES
+8eeb1e3b3a7a   648b6ee81534   "/docker-entrypoint.…"   10 minutes ago      Up 10 minutes   80/tcp    tender_sammet
+18c1c0815673   83bcbafe0ed4   "/docker-entrypoint.…"   About an hour ago   Up 5 minutes    80/tcp    eager_swirles
+
+mrdom@Cl▒ment MINGW64 ~/Documents/WorkSpaces/pokes (develop)
+$ docker-compose up --build
+time="2025-07-03T17:40:52+02:00" level=warning msg="C:\\Users\\mrdom\\Documents\\WorkSpaces\\pokes\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] Building 13.2s (44/44) FINISHED
+ => [internal] load local bake definitions                                                                                            0.0s
+ => => reading from stdin 1.08kB                                                                                                      0.0s
+ => [jenkins internal] load build definition from Dockerfile                                                                          0.0s
+ => => transferring dockerfile: 679B                                                                                                  0.0s
+ => [backend internal] load build definition from Dockerfile                                                                          0.0s
+ => => transferring dockerfile: 423B                                                                                                  0.0s
+ => [frontend internal] load build definition from Dockerfile                                                                         0.0s
+ => => transferring dockerfile: 456B                                                                                                  0.0s
+ => [frontend internal] load metadata for docker.io/library/nginx:1.27.0-alpine                                                       0.8s
+ => [frontend internal] load metadata for docker.io/library/node:20-alpine                                                            0.9s
+ => [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy                                               0.8s
+ => [backend internal] load metadata for docker.io/library/maven:3.9.6-eclipse-temurin-21-jammy                                       0.8s
+ => [jenkins internal] load metadata for docker.io/jenkins/jenkins:2.440.2-jdk17                                                      0.8s
+ => [auth] library/node:pull token for registry-1.docker.io                                                                           0.0s
+ => [auth] library/nginx:pull token for registry-1.docker.io                                                                          0.0s
+ => [auth] library/maven:pull token for registry-1.docker.io                                                                          0.0s
+ => [auth] library/eclipse-temurin:pull token for registry-1.docker.io                                                                0.0s
+ => [auth] jenkins/jenkins:pull token for registry-1.docker.io                                                                        0.0s
+ => [backend internal] load .dockerignore                                                                                             0.0s
+ => => transferring context: 2B                                                                                                       0.0s
+ => [jenkins internal] load .dockerignore                                                                                             0.0s
+ => => transferring context: 2B                                                                                                       0.0s
+ => [backend build 1/5] FROM docker.io/library/maven:3.9.6-eclipse-temurin-21-jammy@sha256:1969fc97c1acd0e6b02a7cb2626a8554a73401f92  0.0s
+ => => resolve docker.io/library/maven:3.9.6-eclipse-temurin-21-jammy@sha256:1969fc97c1acd0e6b02a7cb2626a8554a73401f920efc1d984a2f48  0.0s
+ => [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:10e079d1384769b34c4f0d3ad8142073ac97230a467f2f0  0.0s
+ => => resolve docker.io/library/eclipse-temurin:21-jre-jammy@sha256:10e079d1384769b34c4f0d3ad8142073ac97230a467f2f08e206b01c0f17c01  0.0s
+ => [backend internal] load build context                                                                                             0.0s
+ => => transferring context: 678B                                                                                                     0.0s
+ => [jenkins 1/2] FROM docker.io/jenkins/jenkins:2.440.2-jdk17@sha256:2edc8c5eb4dbe901233ec4fada4667448509576b7ba1324f856a406b9acbc6  0.0s
+ => => resolve docker.io/jenkins/jenkins:2.440.2-jdk17@sha256:2edc8c5eb4dbe901233ec4fada4667448509576b7ba1324f856a406b9acbc613        0.0s
+ => CACHED [jenkins 2/2] RUN apt-get update &&     apt-get install -y apt-transport-https                        ca-certificates      0.0s
+ => CACHED [backend stage-1 2/3] WORKDIR /app                                                                                         0.0s
+ => CACHED [backend build 2/5] WORKDIR /app                                                                                           0.0s
+ => CACHED [backend build 3/5] COPY pom.xml .                                                                                         0.0s
+ => CACHED [backend build 4/5] COPY src ./src                                                                                         0.0s
+ => CACHED [backend build 5/5] RUN mvn clean install -DskipTests                                                                      0.0s
+ => CACHED [backend stage-1 3/3] COPY --from=build /app/target/sable-0.0.1-SNAPSHOT.jar app.jar                                       0.0s
+ => [backend] exporting to image                                                                                                      0.1s
+ => => exporting layers                                                                                                               0.0s
+ => => exporting manifest sha256:832b197339ac566c77f14a376e53bcbcd088da8a95b048f1ae293cccc7424c9c                                     0.0s
+ => => exporting config sha256:f3e2d9dede59b4cb1a651e7cb5e0a47ef9901a92af3877427b817871c98bc0be                                       0.0s
+ => => exporting attestation manifest sha256:f00b820dd61d70a363c1c5f77a8a61f460406ea623cb42ea2618add0a4842fb3                         0.0s
+ => => exporting manifest list sha256:32323146ed45d2e7857140515a3e028003cb4d51c7969724dc75a6743dcf7225                                0.0s
+ => => naming to docker.io/library/pokes-backend:latest                                                                               0.0s
+ => => unpacking to docker.io/library/pokes-backend:latest                                                                            0.0s
+ => [frontend internal] load .dockerignore                                                                                            0.0s
+ => => transferring context: 2B                                                                                                       0.0s
+ => [jenkins] exporting to image                                                                                                     12.0s
+ => => exporting layers                                                                                                              10.3s
+ => => exporting manifest sha256:5d6c534d33f12fa0caf2a72195fae3e8d99c35dc0b576ba67dda1ecaf9213c64                                     0.0s
+ => => exporting config sha256:890455e531b571aed7cb71f315da16fb51dbd45b2b533327e8b651f9042e338e                                       0.0s
+ => => exporting attestation manifest sha256:d77762852f54986175970114087f8134d89ed26c73c1fb3285cbee10ef594470                         0.0s
+ => => exporting manifest list sha256:14fd5dbb61b4af6f024417704b28413c85d14155aa3227c583c3127dfc15aa26                                0.0s
+ => => naming to docker.io/library/pokes-jenkins:latest                                                                               0.0s
+ => => unpacking to docker.io/library/pokes-jenkins:latest                                                                            1.6s
+ => [frontend build 1/6] FROM docker.io/library/node:20-alpine@sha256:674181320f4f94582c6182eaa151bf92c6744d478be0f1d12db804b7d59b2d  0.1s
+ => => resolve docker.io/library/node:20-alpine@sha256:674181320f4f94582c6182eaa151bf92c6744d478be0f1d12db804b7d59b2d11               0.1s
+ => [frontend stage-1 1/3] FROM docker.io/library/nginx:1.27.0-alpine@sha256:208b70eefac13ee9be00e486f79c695b15cef861c680527171a27d2  0.1s
+ => => resolve docker.io/library/nginx:1.27.0-alpine@sha256:208b70eefac13ee9be00e486f79c695b15cef861c680527171a27d253d834be9          0.0s
+ => [frontend internal] load build context                                                                                            0.0s
+ => => transferring context: 3.54kB                                                                                                   0.0s
+ => CACHED [frontend build 2/6] WORKDIR /app                                                                                          0.0s
+ => CACHED [frontend build 3/6] COPY package*.json ./                                                                                 0.0s
+ => CACHED [frontend build 4/6] RUN npm install                                                                                       0.0s
+ => CACHED [frontend build 5/6] COPY . .                                                                                              0.0s
+ => CACHED [frontend build 6/6] RUN npm run build                                                                                     0.0s
+ => CACHED [frontend stage-1 2/3] COPY --from=build /app/dist/frontsable/browser /usr/share/nginx/html                                0.0s
+ => CACHED [frontend stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf                                                      0.0s
+ => [frontend] exporting to image                                                                                                     0.1s
+ => => exporting layers                                                                                                               0.0s
+ => => exporting manifest sha256:33edb0d3bfd5b80b425d9f0aa26da85ed4be1d7ca4b01fa880d954dab06a1b8e                                     0.0s
+ => => exporting config sha256:776666ae524d413268a01979413392c6c34448adee147894826b9aa967c62fcc                                       0.0s
+ => => exporting attestation manifest sha256:1ccfd2ac3bbaa522fbccf0e82f5bc092213ba5af319b5a34862febc7b1f79b5d                         0.0s
+ => => exporting manifest list sha256:adddc5e70d2b74046a103b0eb6c5d0bec2969dd38dacbe46e6b69814692a1e40                                0.0s
+ => => naming to docker.io/library/pokes-frontend:latest                                                                              0.0s
+ => => unpacking to docker.io/library/pokes-frontend:latest                                                                           0.0s
+ => [backend] resolving provenance for metadata file                                                                                  0.0s
+ => [frontend] resolving provenance for metadata file                                                                                 0.0s
+ => [jenkins] resolving provenance for metadata file                                                                                  0.0s
+[+] Running 10/10
+ ✔ jenkins                       Built                                                                                                0.0s
+ ✔ backend                       Built                                                                                                0.0s
+ ✔ frontend                      Built                                                                                                0.0s
+ ✔ Network pokes_default         Created                                                                                              0.0s
+ ✔ Volume "pokes_jenkins_home"   Created                                                                                              0.0s
+ ✔ Volume "pokes_postgres_data"  Created                                                                                              0.0s
+ ✔ Container jenkins             Created                                                                                              0.3s
+ ✔ Container pokes-db            Created                                                                                              0.3s
+ ✔ Container pokes-frontend      Created                                                                                              0.3s
+ ✔ Container pokes-backend       Created                                                                                              0.1s
+Attaching to jenkins, pokes-backend, pokes-db, pokes-frontend
+pokes-frontend  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pokes-frontend  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pokes-frontend  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pokes-frontend  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+pokes-frontend  | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+pokes-frontend  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pokes-frontend  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pokes-frontend  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pokes-frontend  | /docker-entrypoint.sh: Configuration complete; ready for start up
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: using the "epoll" event method
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: nginx/1.27.0
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: built by gcc 13.2.1 20231014 (Alpine 13.2.1_git20231014)
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: OS: Linux 6.6.87.2-microsoft-standard-WSL2
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker processes
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 29
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 30
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 31
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 32
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 33
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 34
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 35
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 36
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 37
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 38
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 39
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 40
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 41
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 42
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 43
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 44
+pokes-db        | The files belonging to this database system will be owned by user "postgres".
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 45
+pokes-db        | This user must also own the server process.
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 46
+pokes-db        |
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 47
+pokes-db        | The database cluster will be initialized with locale "en_US.utf8".
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 48
+pokes-db        | The default database encoding has accordingly been set to "UTF8".
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 49
+pokes-db        | The default text search configuration will be set to "english".
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 50
+pokes-db        |
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 51
+pokes-db        | Data page checksums are disabled.
+pokes-frontend  | 2025/07/03 15:41:06 [notice] 1#1: start worker process 52
+pokes-db        |
+pokes-db        | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+pokes-db        | creating subdirectories ... ok
+pokes-db        | selecting dynamic shared memory implementation ... posix
+pokes-db        | selecting default max_connections ... 100
+pokes-db        | selecting default shared_buffers ... 128MB
+pokes-db        | selecting default time zone ... UTC
+pokes-db        | creating configuration files ... ok
+jenkins         | Running from: /usr/share/jenkins/jenkins.war
+jenkins         | webroot: /var/jenkins_home/war
+pokes-db        | running bootstrap script ... ok
+jenkins         | 2025-07-03 15:41:06.613+0000 [id=1]   INFO    winstone.Logger#logInternal: Beginning extraction from war file
+pokes-db        | sh: locale: not found
+pokes-db        | 2025-07-03 15:41:06.691 UTC [35] WARNING:  no usable system locales were found
+pokes-db        | performing post-bootstrap initialization ... ok
+pokes-db        | initdb: warning: enabling "trust" authentication for local connections
+pokes-db        | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+pokes-db        | syncing data to disk ... ok
+pokes-db        |
+pokes-db        |
+pokes-db        | Success. You can now start the database server using:
+pokes-backend   |
+jenkins         | 2025-07-03 15:41:07.165+0000 [id=1]   WARNING o.e.j.s.handler.ContextHandler#setContextPath: Empty contextPath
+pokes-db        |
+pokes-backend   |   .   ____          _            __ _ _
+pokes-db        |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+pokes-backend   |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+pokes-db        |
+pokes-backend   | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+pokes-db        | waiting for server to start....2025-07-03 15:41:07.177 UTC [41] LOG:  starting PostgreSQL 16.3 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+pokes-backend   |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+jenkins         | 2025-07-03 15:41:07.207+0000 [id=1]   INFO    org.eclipse.jetty.server.Server#doStart: jetty-10.0.20; built: 2024-01-29T20:46:45.278Z; git: 3a745c71c23682146f262b99f4ddc4c1bc41630c; jvm 17.0.10+7
+pokes-db        | 2025-07-03 15:41:07.180 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+pokes-backend   |   '  |____| .__|_| |_|_| |_\__, | / / / /
+pokes-db        | 2025-07-03 15:41:07.186 UTC [44] LOG:  database system was shut down at 2025-07-03 15:41:06 UTC
+pokes-backend   |  =========|_|==============|___/=/_/_/_/
+pokes-db        | 2025-07-03 15:41:07.191 UTC [41] LOG:  database system is ready to accept connections
+pokes-backend   |
+pokes-backend   |  :: Spring Boot ::                (v3.5.3)
+pokes-backend   |
+pokes-db        |  done
+pokes-backend   | 2025-07-03T15:41:07.246Z  INFO 1 --- [           main] com.sable.sable.SableApplication         : Starting SableApplication v0.0.1-SNAPSHOT using Java 21.0.7 with PID 1 (/app/app.jar started by root in /app)
+pokes-db        | server started
+pokes-backend   | 2025-07-03T15:41:07.249Z  INFO 1 --- [           main] com.sable.sable.SableApplication         : No active profile set, falling back to 1 default profile: "default"
+pokes-db        | CREATE DATABASE
+pokes-db        |
+pokes-db        |
+pokes-db        | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+pokes-db        |
+pokes-db        | waiting for server to shut down....2025-07-03 15:41:07.317 UTC [41] LOG:  received fast shutdown request
+pokes-db        | 2025-07-03 15:41:07.319 UTC [41] LOG:  aborting any active transactions
+pokes-db        | 2025-07-03 15:41:07.321 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+pokes-db        | 2025-07-03 15:41:07.321 UTC [42] LOG:  shutting down
+pokes-db        | 2025-07-03 15:41:07.323 UTC [42] LOG:  checkpoint starting: shutdown immediate
+jenkins         | 2025-07-03 15:41:07.374+0000 [id=1]   INFO    o.e.j.w.StandardDescriptorProcessor#visitServlet: NO JSP Support for /, did not find org.eclipse.jetty.jsp.JettyJspServlet
+pokes-db        | 2025-07-03 15:41:07.388 UTC [42] LOG:  checkpoint complete: wrote 924 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.045 s, total=0.068 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4267 kB, estimate=4267 kB; lsn=0/191AA98, redo lsn=0/191AA98
+pokes-db        | 2025-07-03 15:41:07.393 UTC [41] LOG:  database system is shut down
+jenkins         | 2025-07-03 15:41:07.407+0000 [id=1]   INFO    o.e.j.s.s.DefaultSessionIdManager#doStart: Session workerName=node0
+pokes-db        |  done
+pokes-db        | server stopped
+pokes-db        |
+pokes-db        | PostgreSQL init process complete; ready for start up.
+pokes-db        |
+pokes-db        | 2025-07-03 15:41:07.436 UTC [1] LOG:  starting PostgreSQL 16.3 on x86_64-pc-linux-musl, compiled by gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309, 64-bit
+pokes-db        | 2025-07-03 15:41:07.436 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pokes-db        | 2025-07-03 15:41:07.436 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+pokes-db        | 2025-07-03 15:41:07.440 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+pokes-db        | 2025-07-03 15:41:07.447 UTC [57] LOG:  database system was shut down at 2025-07-03 15:41:07 UTC
+pokes-db        | 2025-07-03 15:41:07.452 UTC [1] LOG:  database system is ready to accept connections
+jenkins         | 2025-07-03 15:41:07.685+0000 [id=1]   INFO    hudson.WebAppMain#contextInitialized: Jenkins home directory: /var/jenkins_home found at: EnvVars.masterEnvVars.get("JENKINS_HOME")
+jenkins         | 2025-07-03 15:41:07.775+0000 [id=1]   INFO    o.e.j.s.handler.ContextHandler#doStart: Started w.@332820f4{Jenkins v2.440.2,/,file:///var/jenkins_home/war/,AVAILABLE}{/var/jenkins_home/war}
+jenkins         | 2025-07-03 15:41:07.786+0000 [id=1]   INFO    o.e.j.server.AbstractConnector#doStart: Started ServerConnector@68fa0ba8{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+pokes-backend   | 2025-07-03T15:41:07.791Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+jenkins         | 2025-07-03 15:41:07.792+0000 [id=1]   INFO    org.eclipse.jetty.server.Server#doStart: Started Server@2a7686a7{STARTING}[10.0.20,sto=0] @1516ms
+jenkins         | 2025-07-03 15:41:07.793+0000 [id=42]  INFO    winstone.Logger#logInternal: Winstone Servlet Engine running: controlPort=disabled
+pokes-backend   | 2025-07-03T15:41:07.810Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 0 JPA repository interfaces.
+jenkins         | 2025-07-03 15:41:07.900+0000 [id=50]  INFO    jenkins.InitReactorRunner$1#onAttained: Started initialization
+jenkins         | 2025-07-03 15:41:07.914+0000 [id=70]  INFO    jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+pokes-backend   | 2025-07-03T15:41:08.145Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+pokes-backend   | 2025-07-03T15:41:08.159Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+pokes-backend   | 2025-07-03T15:41:08.159Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+pokes-backend   | 2025-07-03T15:41:08.181Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+pokes-backend   | 2025-07-03T15:41:08.182Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 880 ms
+pokes-backend   | 2025-07-03T15:41:08.334Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+jenkins         | 2025-07-03 15:41:08.381+0000 [id=78]  INFO    jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+jenkins         | 2025-07-03 15:41:08.385+0000 [id=88]  INFO    jenkins.InitReactorRunner$1#onAttained: Started all plugins
+jenkins         | 2025-07-03 15:41:08.389+0000 [id=94]  INFO    jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+pokes-backend   | 2025-07-03T15:41:08.392Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.18.Final
+pokes-backend   | 2025-07-03T15:41:08.431Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+jenkins         | 2025-07-03 15:41:08.498+0000 [id=62]  INFO    jenkins.InitReactorRunner$1#onAttained: System config loaded
+jenkins         | 2025-07-03 15:41:08.498+0000 [id=61]  INFO    jenkins.InitReactorRunner$1#onAttained: System config adapted
+jenkins         | 2025-07-03 15:41:08.499+0000 [id=67]  INFO    jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+jenkins         |
+jenkins         | Jenkins initial setup is required. An admin user has been created and a password generated.
+jenkins         | Please use the following password to proceed to installation:
+jenkins         |
+jenkins         | 0cb7c1eec79d4eb787506eb667e4c702
+jenkins         |
+jenkins         | This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+jenkins         |
+jenkins         | *************************************************************
+jenkins         | *************************************************************
+jenkins         | *************************************************************
+jenkins         |
+pokes-backend   | 2025-07-03T15:41:08.873Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5a7b6b75
+pokes-backend   | 2025-07-03T15:41:08.874Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+pokes-backend   | 2025-07-03T15:41:08.926Z  INFO 1 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+pokes-backend   |       Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+pokes-backend   |       Database driver: undefined/unknown
+pokes-backend   |       Database version: 16.3
+pokes-backend   |       Autocommit mode: undefined/unknown
+pokes-backend   |       Isolation level: undefined/unknown
+pokes-backend   |       Minimum pool size: undefined/unknown
+pokes-backend   |       Maximum pool size: undefined/unknown
+pokes-backend   | 2025-07-03T15:41:09.161Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+pokes-backend   | 2025-07-03T15:41:09.164Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+pokes-backend   | 2025-07-03T15:41:09.187Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+pokes-backend   | 2025-07-03T15:41:09.454Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+pokes-backend   | 2025-07-03T15:41:09.460Z  INFO 1 --- [           main] com.sable.sable.SableApplication         : Started SableApplication in 2.568 seconds (process running for 3.012)
+pokes-backend   | jenkins mise ne palce et maintenant cle token
+jenkins         | 2025-07-03 15:41:17.196+0000 [id=80]  INFO    jenkins.InitReactorRunner$1#onAttained: Completed initialization
+jenkins         | 2025-07-03 15:41:17.207+0000 [id=34]  INFO    hudson.lifecycle.Lifecycle#onReady: Jenkins is fully up and running
+jenkins         | 2025-07-03 15:41:17.940+0000 [id=108] INFO    h.m.DownloadService$Downloadable#load: Obtained the updated data file for hudson.tasks.Maven.MavenInstaller
+jenkins         | 2025-07-03 15:41:17.941+0000 [id=108] INFO    hudson.util.Retrier#start: Performed the action check updates server successfully at the attempt #1
+
+
+v View in Docker Desktop   o View Config   w Enable Watch
+
+
+
+
+
+
+
+
+
+

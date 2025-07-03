@@ -1,0 +1,56 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16.3-alpine
+    container_name: pokes-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=pokes
+      - POSTGRES_USER=pokes
+      - POSTGRES_PASSWORD=pokes
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: backSable
+    image: pokes-backend
+    container_name: pokes-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8081:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/pokes
+      - SPRING_DATASOURCE_USERNAME=pokes
+      - SPRING_DATASOURCE_PASSWORD=pokes
+
+  frontend:
+    build:
+      context: FrontSable
+    image: pokes-frontend
+    container_name: pokes-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+
+  jenkins:
+    build:
+      context: jenkins
+    image: pokes-jenkins
+    container_name: jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  jenkins_home:
+  postgres_data:
+

@@ -1,0 +1,2 @@
+jenkins:
+  systemMessage: "Jenkins configured automatically by Configuration as Code plugin!"
