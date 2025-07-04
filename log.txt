@@ -1,49 +1,6 @@
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   log.txt
-
-no changes added to commit (use "git add" and/or "git commit -a")
-
-mrdom@Cl▒ment MINGW64 ~/Documents/WorkSpaces/pokes (main)
-$  git rm --cached backSable
-rm 'backSable'
-
-mrdom@Cl▒ment MINGW64 ~/Documents/WorkSpaces/pokes (main)
-$  git add backSable
-warning: in the working copy of 'backSable/Dockerfile', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'backSable/src/main/java/com/sable/sable/SableApplication.java', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'backSable/src/main/resources/application.properties', LF will be replaced by CRLF the next time Git touches it
-
-mrdom@Cl▒ment MINGW64 ~/Documents/WorkSpaces/pokes (main)
-$  git status
-On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-  (use "git push" to publish your local commits)
-
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-        deleted:    backSable
-        new file:   backSable/.gitattributes
-        new file:   backSable/.gitignore
-        new file:   backSable/.mvn/wrapper/maven-wrapper.properties
-        new file:   backSable/Dockerfile
-        new file:   backSable/Jenkinsfile
-        new file:   backSable/README.md
-        new file:   backSable/mvnw
-        new file:   backSable/mvnw.cmd
-        new file:   backSable/pom.xml
-        new file:   backSable/src/main/java/com/sable/sable/SableApplication.java
-        new file:   backSable/src/main/resources/application.properties
-        new file:   backSable/src/test/java/com/sable/sable/SableApplicationTests.java
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   FrontSable/src/index.html
-
-
+$ docker ps
+CONTAINER ID   IMAGE                  COMMAND                  CREATED              STATUS              PORTS                                                                                          NAMES
+463e98b2c2b4   pokes-backend          "java -jar app.jar"      About a minute ago   Up About a minute   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp                                                    pokes-backend
+095a12ab3738   pokes-jenkins          "/usr/bin/tini -- /u…"   About a minute ago   Up About a minute   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp   jenkins
+16b1e9492674   postgres:16.3-alpine   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp                                                    pokes-db
+917c57649c55   pokes-frontend         "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:4200->4200/tcp, [::]:4200->4200/tcp                                                    pokes-frontend

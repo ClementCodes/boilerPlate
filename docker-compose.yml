@@ -1,13 +1,13 @@
-version: '3.8'
+
 services:
   db:
     image: postgres:16.3-alpine
     container_name: pokes-db
     restart: unless-stopped
     environment:
-      - POSTGRES_DB=pokes
-      - POSTGRES_USER=pokes
-      - POSTGRES_PASSWORD=pokes
+      - POSTGRES_DB=sable
+      - POSTGRES_USER=sable
+      - POSTGRES_PASSWORD=sable
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -24,9 +24,9 @@ services:
     ports:
       - "8081:8080"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/pokes
-      - SPRING_DATASOURCE_USERNAME=pokes
-      - SPRING_DATASOURCE_PASSWORD=pokes
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
+      - SPRING_DATASOURCE_USERNAME=sable
+      - SPRING_DATASOURCE_PASSWORD=sable
 
   frontend:
     build:
