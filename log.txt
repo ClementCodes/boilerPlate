@@ -1,6 +1,9 @@
 $ docker ps
-CONTAINER ID   IMAGE                  COMMAND                  CREATED              STATUS              PORTS                                                                                          NAMES
-463e98b2c2b4   pokes-backend          "java -jar app.jar"      About a minute ago   Up About a minute   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp                                                    pokes-backend
-095a12ab3738   pokes-jenkins          "/usr/bin/tini -- /u…"   About a minute ago   Up About a minute   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp   jenkins
-16b1e9492674   postgres:16.3-alpine   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp                                                    pokes-db
-917c57649c55   pokes-frontend         "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:4200->4200/tcp, [::]:4200->4200/tcp                                                    pokes-frontend
+CONTAINER ID   IMAGE                  COMMAND                  CREATED          STATUS          PORTS                                                                                          NAMES
+463e98b2c2b4   pokes-backend          "java -jar app.jar"      11 minutes ago   Up 11 minutes   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+                               pokes-backend
+095a12ab3738   pokes-jenkins          "/usr/bin/tini -- /u…"   11 minutes ago   Up 11 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp   jenkins
+16b1e9492674   postgres:16.3-alpine   "docker-entrypoint.s…"   11 minutes ago   Up 11 minutes   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+                               pokes-db
+917c57649c55   pokes-frontend         "docker-entrypoint.s…"   11 minutes ago   Up 11 minutes   0.0.0.0:4200->4200/tcp, [::]:4200->4200/tcp
+                               pokes-frontend
