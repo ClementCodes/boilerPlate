@@ -138,3 +138,7 @@ Commandes Git essentielles :
 *   **Erreur de connexion Docker (`The system cannot find the file specified.`)** : Docker Desktop n'est pas en cours d'exécution.
 *   **Erreur réseau Docker (`network ... not found`)** : L'état de Docker est incohérent. Nettoyer avec `docker-compose down` puis `docker system prune -f` et relancer.
 *   **Port 5005 non exposé pour le débogage** : La configuration dans `docker-compose.yml` n'a pas été appliquée. Exécuter `docker-compose up -d --build backend`.
+
+## Prochaine Étape
+
+La prochaine étape de notre travail sera de nous concentrer sur la configuration et l'utilisation de **Jenkins**.
