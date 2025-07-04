@@ -16,7 +16,7 @@ public class WelcomeController {
         LocalDate today = LocalDate.now();
         DateTimeFormatter formattera = DateTimeFormatter.ofPattern("dd MMMM yyyy");
         String formattedDate = today.format(formattera);
-        return "Bienvenue sur l'application Poke    weee    tres ! Aujourd'hui, nous sommes  ici   aaa la ffffffffaaaaaaaaaaaabbbbb   le les apostrophes "
+        return "Bienvenue sur l'application Pokerrzrt giiiiiiiiiiiiiiiiiiiiiiii  eaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeeeeeeeghe    weee    teeerezzzzzzzzzzzzzzzzzzzzzsrrrrrrrrrrrrrrrrrrrr ! Aujourd'hui, nous sommes  ici   aaa la ffffffffaaaaaaaaaaaabbbbb   le les apostrophes "
                 + formattedDate
                 + ".";
     }

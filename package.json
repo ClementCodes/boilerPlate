@@ -1,0 +1,15 @@
+{
+  "name": "pokes-root",
+  "version": "1.0.0",
+  "description": "Root project for Pokes application",
+  "main": "index.js",
+  "scripts": {
+    "watch:backend": "nodemon --watch backSable/src --ext java --exec \"docker-compose restart backend\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
