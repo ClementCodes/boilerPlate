@@ -16,6 +16,7 @@ services:
   backend:
     build:
       context: backSable
+      dockerfile: Dockerfile.dev # Nouveau : Utilise le Dockerfile de développement
     image: pokes-backend
     container_name: pokes-backend
     restart: unless-stopped
@@ -23,12 +24,15 @@ services:
       - db
     ports:
       - "8081:8080"
-      - "5005:5005" # Nouveau : Port pour le débogage
+      - "5005:5005" # Port pour le débogage
+    volumes: # Nouveau : Montage du volume pour le hot-reloading
+      - ./backSable:/app # Le dossier backSable est monté dans /app
+      - /app/target # Exclut le dossier target du montage pour éviter des problèmes de synchronisation
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
       - SPRING_DATASOURCE_USERNAME=sable
       - SPRING_DATASOURCE_PASSWORD=sable
-      - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 # Nouveau : Activer le débogage
+    command: mvn spring-boot:run # Nouveau : Commande pour lancer l'application via Maven
 
   frontend:
     build:

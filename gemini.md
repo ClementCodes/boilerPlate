@@ -133,7 +133,7 @@ Commandes Git essentielles :
 *   `git pull origin main` : Récupérer les dernières modifications du dépôt distant.
 *   `git push origin main` : Envoyer vos modifications vers le dépôt distant.
 
-**Note : Pour les futurs commits, veuillez utiliser des messages bilingues (français et anglais) dans le format `Sujet en français (Subject in English)` pour la première ligne, suivi du corps du message également bilingue.**
+**Note : Pour les futurs commits, veuillez utiliser des messages bilingues, avec une partie en français suivie de sa traduction en anglais, par exemple : `Sujet en français (Subject in English)` pour la première ligne, suivi du corps du message également bilingue.**
 
 ## 6. Dépannage Courant
 
