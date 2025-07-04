@@ -118,7 +118,7 @@ La section `backend` a été modifiée pour exposer le port 5005 et activer le d
 1.  Assurez-vous que le conteneur `pokes-backend` est en cours d'exécution.
 2.  Dans VS Code, ouvrez un fichier Java dans `backSable`.
 3.  Placez un point d'arrêt.
-4.  Dans l'onglet "Run and Debug", sélectionnez "Debug (Attach) - Remote" et cliquez sur "Start Debugging".
+4.  Allez dans l'onglet "Run and Debug", sélectionnez "Debug (Attach) - Remote" et cliquez sur le bouton vert "Start Debugging".
 
 ## 5. Gestion de Version (Git)
 
@@ -140,6 +140,29 @@ Commandes Git essentielles :
 *   **Erreur de connexion Docker (`The system cannot find the file specified.`)** : Docker Desktop n'est pas en cours d'exécution.
 *   **Erreur réseau Docker (`network ... not found`)** : L'état de Docker est incohérent. Nettoyer avec `docker-compose down` puis `docker system prune -f` et relancer.
 *   **Port 5005 non exposé pour le débogage** : La configuration dans `docker-compose.yml` n'a pas été appliquée. Exécuter `docker-compose up -d --build backend`.
+
+## Problèmes de Hot-Reloading et Solutions
+
+Le "hot-reloading" automatique du backend Spring Boot via `spring-boot-devtools` peut être capricieux sur Windows en raison de la détection des changements de fichiers à travers les volumes Docker. Si les modifications de code ne sont pas prises en compte automatiquement, la solution suivante est recommandée :
+
+### Solution pour le Hot-Reloading (Backend sur Windows)
+
+1.  **Installer `nodemon` globalement** (si ce n'est pas déjà fait) :
+    ```bash
+    npm install -g nodemon
+    ```
+
+2.  **Lancer le script de surveillance du backend** :
+    Assurez-vous que votre backend est démarré (`docker-compose up backend`).
+    Ouvrez un **nouveau terminal** à la racine du projet (`C:\Users\mrdom\Documents\WorkSpaces\pokes`) et exécutez :
+    ```bash
+    npm run watch:backend
+    ```
+    Ce script (`nodemon --watch backSable/src --ext java --exec "docker-compose restart backend"`) surveillera les modifications dans `backSable/src` et redémarrera automatiquement le conteneur `backend` via Docker Compose.
+
+### Note sur les environnements
+
+Ce problème de détection de changements est spécifique à Windows. Sur les systèmes basés sur Linux (comme Ubuntu), la détection automatique des changements par `spring-boot-devtools` via les volumes Docker est généralement plus fiable et ne nécessite pas `nodemon`. Vous prévoyez de tester sur Ubuntu pour confirmer ce comportement.
 
 ## Prochaine Étape
 

@@ -120,6 +120,31 @@ Le débogage à distance est configuré pour le service `backend`.
     *   Placez un point d'arrêt.
     *   Allez dans l'onglet "Run and Debug", sélectionnez "Debug (Attach) - Remote" et cliquez sur le bouton vert "Start Debugging".
 
+## Développement Local (Hot-Reloading du Backend sur Windows)
+
+Le "hot-reloading" automatique du backend Spring Boot via `spring-boot-devtools` peut rencontrer des problèmes de détection de changements de fichiers lorsque le projet est monté via des volumes Docker sur Windows (en raison de la propagation des événements du système de fichiers).
+
+Pour contourner ce problème et obtenir un rechargement automatique fiable, nous utilisons `nodemon` sur la machine hôte.
+
+### Configuration du Hot-Reloading (Backend)
+
+1.  **Installer `nodemon` globalement** (si ce n'est pas déjà fait) :
+    ```bash
+    npm install -g nodemon
+    ```
+
+2.  **Lancer le script de surveillance du backend** :
+    Assurez-vous que votre backend est démarré (`docker-compose up backend`).
+    Ouvrez un **nouveau terminal** à la racine du projet (`C:\Users\mrdom\Documents\WorkSpaces\pokes`) et exécutez :
+    ```bash
+    npm run watch:backend
+    ```
+    Ce script (`nodemon --watch backSable/src --ext java --exec "docker-compose restart backend"`) surveillera les modifications dans `backSable/src` et redémarrera automatiquement le conteneur `backend` via Docker Compose.
+
+### Note sur les environnements
+
+Ce problème de détection de changements est spécifique à Windows. Sur les systèmes basés sur Linux (comme Ubuntu), la détection automatique des changements par `spring-boot-devtools` via les volumes Docker est généralement plus fiable et ne nécessite pas `nodemon`.
+
 ## Dépannage courant
 
 *   **Erreur de connexion Docker (`The system cannot find the file specified.`)** :
