@@ -1,2 +1,19 @@
 jenkins:
   systemMessage: "Jenkins configured automatically by Configuration as Code plugin!"
+  tool:
+    maven:
+      installations:
+        - name: "M3"
+          properties:
+            - installSource:
+                installers:
+                  - maven:
+                      id: "3.8.6" # Vous pouvez ajuster la version de Maven si nécessaire
+    nodejs:
+      installations:
+        - name: "NodeJS 18"
+          properties:
+            - installSource:
+                installers:
+                  - nodejs:
+                      id: "18.17.1" # Vous pouvez ajuster la version de Node.js si nécessaire
