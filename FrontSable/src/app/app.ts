@@ -1,27 +1,27 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core'; // Nouveau : Importation de ChangeDetectorRef
-import { RouterOutlet } from '@angular/router';
-import { WelcomeService } from './welcome.service';
+import { Component, OnInit, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router'; // Remplace RouterOutlet
+import { WelcomeService } from './welcome.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule], // ✅ modules Angular valides
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
   protected title = 'frontsable';
-  welcomeMessage: string = '';
 
-  constructor(
-    private welcomeService: WelcomeService,
-    private cdr: ChangeDetectorRef // Nouveau : Injection de ChangeDetectorRef
-  ) { }
+  // Déclaré sans initialisation directe
+  welcomeMessage = signal<string>(''); // valeur initiale vide
+
+  private welcomeService = inject(WelcomeService); // ✅ méthode moderne d'injection
 
   ngOnInit(): void {
-    this.welcomeService.getWelcomeMessage().subscribe(message => {
-      this.welcomeMessage = message;
-      this.cdr.detectChanges(); // Nouveau : Déclenche manuellement la détection des changements
-    });
+    this.welcomeService.fetchWelcomeMessage();
+
+    // Synchronise le signal local avec celui du service
+    this.welcomeMessage = this.welcomeService.welcomeMessage;
   }
 }

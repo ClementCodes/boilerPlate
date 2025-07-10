@@ -1,2 +1,3 @@
 maven-plugin
 nodejs
+configuration-as-code

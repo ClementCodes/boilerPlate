@@ -14,8 +14,8 @@ RUN apt-get update && \
     apt-get update && \
     apt-get install -y docker-ce-cli
 
-# Add jenkins user to docker group
-# RUN usermod -aG docker jenkins
+# Create docker group if it doesn't exist and add jenkins user to it
+RUN groupadd -f docker && usermod -aG docker jenkins
 
 USER jenkins
 

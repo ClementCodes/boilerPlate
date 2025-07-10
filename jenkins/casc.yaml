@@ -1,5 +1,9 @@
 jenkins:
   systemMessage: "Jenkins configured automatically by Configuration as Code plugin!"
+  numExecutors: 2 # Exemple: nombre d'exécuteurs, vous pouvez ajuster
+  markupFormatter:
+    plainText:
+      allowMarkup: true
   tool:
     maven:
       installations:
@@ -8,7 +12,7 @@ jenkins:
             - installSource:
                 installers:
                   - maven:
-                      id: "3.8.6" # Vous pouvez ajuster la version de Maven si nécessaire
+                      id: "3.8.6"
     nodejs:
       installations:
         - name: "NodeJS 18"
@@ -16,4 +20,7 @@ jenkins:
             - installSource:
                 installers:
                   - nodejs:
-                      id: "18.17.1" # Vous pouvez ajuster la version de Node.js si nécessaire
+                      id: "18.17.1"
+  # Configuration de l'URL publique de Jenkins
+  # Ceci est crucial pour résoudre l'erreur de proxy inversé
+  url: "http://localhost:8080/"

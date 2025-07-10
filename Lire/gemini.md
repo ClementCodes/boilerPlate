@@ -164,6 +164,39 @@ Le "hot-reloading" automatique du backend Spring Boot via `spring-boot-devtools`
 
 Ce problème de détection de changements est spécifique à Windows. Sur les systèmes basés sur Linux (comme Ubuntu), la détection automatique des changements par `spring-boot-devtools` via les volumes Docker est généralement plus fiable et ne nécessite pas `nodemon`. Vous prévoyez de tester sur Ubuntu pour confirmer ce comportement.
 
-## Prochaine Étape
+---
 
-La prochaine étape de notre travail sera de nous concentrer sur la configuration et l'utilisation de **Jenkins**.
+## 7. Configuration et Dépannage de Jenkins (Problèmes Actuels)
+
+Nous avons rencontré plusieurs problèmes lors de la configuration de Jenkins pour construire le backend et le frontend. Voici un résumé des problèmes et des solutions tentées :
+
+### Problèmes Résolus :
+
+*   **`mvn: not found` (Maven non trouvé) / `Invalid tool type "nodejs"` (Type d'outil Node.js invalide) :**
+    *   **Cause :** Le plugin "Configuration as Code" (CasC) n'était pas installé dans Jenkins, empêchant la lecture de `jenkins/casc.yaml` pour configurer les outils.
+    *   **Solution :** Installation manuelle du plugin "Configuration as Code" et du plugin "NodeJS" via l'interface Jenkins. Configuration manuelle des outils "M3" (Maven 3.8.6) et "NodeJS 18" (Node.js 18.17.1) dans "Global Tool Configuration".
+
+*   **`release version 21 not supported` (Version 21 non supportée) :**
+    *   **Cause :** Le projet Java ciblait Java 21, mais l'image Jenkins utilise JDK 17.
+    *   **Solution :** Modification de `backSable/pom.xml` pour cibler `java.version` à `17`.
+
+*   **`Failed to determine a suitable driver class` (Pilote de base de données introuvable) :**
+    *   **Cause :** Les tests du backend tentaient de se connecter à une base de données qui n'était pas disponible dans l'environnement de build Jenkins.
+    *   **Solution :** Ajout de l'option `-DskipTests` à la commande `mvn clean install` dans le `Jenkinsfile` pour ignorer les tests.
+
+*   **`Error reading archive file: zip END header not found` (Fichier zip corrompu) :**
+    *   **Cause :** Cache Maven local corrompu.
+    *   **Solution :** Nettoyage manuel du cache Maven (`/var/jenkins_home/.m2/repository`) à l'intérieur du conteneur Jenkins.
+
+### Problème Actuel :
+
+*   **`permission denied while trying to connect to the Docker daemon socket` (Permission refusée pour le socket Docker) :**
+    *   **Cause :** L'utilisateur `jenkins` à l'intérieur du conteneur Jenkins n'a pas les permissions nécessaires pour interagir avec le démon Docker de l'hôte, ce qui empêche `docker build` de fonctionner.
+    *   **Solutions tentées :**
+        *   Ajout de `chmod -R 777 .` dans le `Jenkinsfile` (échec car l'utilisateur n'a pas la permission de changer les permissions sur les volumes montés depuis Windows).
+        *   Ajout de `RUN groupadd -f docker && usermod -aG docker jenkins` dans `jenkins/Dockerfile` pour ajouter l'utilisateur `jenkins` au groupe `docker` (dernière tentative, en attente de confirmation de succès).
+
+### Prochaine Étape :
+
+1.  **Confirmer le succès de la dernière reconstruction Docker :** Vérifier que l'image Jenkins a été reconstruite avec succès et que l'utilisateur `jenkins` a les permissions Docker nécessaires.
+2.  **Relancer le pipeline Jenkins :** Exécuter le job `pokes-full-pipeline` et analyser la sortie de la console pour voir si le build de l'image Docker du frontend réussit.
