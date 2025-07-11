@@ -14,8 +14,9 @@ RUN apt-get update && \
     apt-get update && \
     apt-get install -y docker-ce-cli
 
-# Create docker group if it doesn't exist and add jenkins user to it
-RUN groupadd -f docker && usermod -aG docker jenkins
+# Create a group with the same GID as the host's docker group
+ARG DOCKER_GID
+RUN CONFLICTING_GROUP=$(getent group ${DOCKER_GID} | cut -d: -f1) &&     if [ -n "$CONFLICTING_GROUP" ]; then groupdel $CONFLICTING_GROUP; fi &&     groupadd -g ${DOCKER_GID} docker &&     usermod -aG docker jenkins
 
 USER jenkins
 

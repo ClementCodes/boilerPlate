@@ -1,23 +1,129 @@
+Started by user unknown or anonymous
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/pokes-full-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build Backend)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/pokes/backSable
+[Pipeline] {
+[Pipeline] sh
++ mvn clean install -DskipTests
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.sable:sable >---------------------------
+[INFO] Building sable 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.4.1:clean (default-clean) @ sable ---
+[INFO] Deleting /var/jenkins_home/workspace/pokes/backSable/target
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ sable ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ sable ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ sable ---
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/pokes/backSable/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ sable ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ sable ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ sable ---
+[INFO] Building jar: /var/jenkins_home/workspace/pokes/backSable/target/sable-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.5.3:repackage (repackage) @ sable ---
+[INFO] Replacing main artifact /var/jenkins_home/workspace/pokes/backSable/target/sable-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/pokes/backSable/target/sable-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- maven-install-plugin:3.1.4:install (default-install) @ sable ---
+[INFO] Installing /var/jenkins_home/workspace/pokes/backSable/pom.xml to /var/jenkins_home/.m2/repository/com/sable/sable/0.0.1-SNAPSHOT/sable-0.0.1-SNAPSHOT.pom
+[INFO] Installing /var/jenkins_home/workspace/pokes/backSable/target/sable-0.0.1-SNAPSHOT.jar to /var/jenkins_home/.m2/repository/com/sable/sable/0.0.1-SNAPSHOT/sable-0.0.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.553 s
+[INFO] Finished at: 2025-07-11T09:07:26Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Frontend Docker Image)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/pokes/FrontSable
+[Pipeline] {
+[Pipeline] sh
++ docker build -t frontsable-app .
+ERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
+
+
 Stage 'Build Frontend Docker Image'
 
-Started 44 sec ago
+Started 32 sec ago
 Queued 0 ms
-Took 0.47 sec
+Took 0.51 sec
 failure
 View as plain text
 M3
 Use a tool from a predefined Tool Installation
-15 ms
-Fetches the environment variables for a given tool in a list of 'FOO=bar' strings suitable for the withEnv step.
 18 ms
+Fetches the environment variables for a given tool in a list of 'FOO=bar' strings suitable for the withEnv step.
+20 ms
 NodeJS 18
 Use a tool from a predefined Tool Installation
-25 ms
+22 ms
 Fetches the environment variables for a given tool in a list of 'FOO=bar' strings suitable for the withEnv step.
 27 ms
 docker build -t frontsable-app .
 Shell Script
-0.27 sec
+0.28 sec
 + docker build -t frontsable-app .
 ERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied
 script returned exit code 1
