@@ -32,5 +32,8 @@ RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 COPY casc.yaml /usr/share/jenkins/ref/casc.yaml
 # --- FIN DES PARTIES OUBLIÉES ---
 
+# Assure que les fichiers dans ref/ sont la propriété de l'utilisateur jenkins
+RUN chown -R jenkins:jenkins /usr/share/jenkins/ref
+
 # Repasse à l'utilisateur jenkins par défaut pour la sécurité
 USER jenkins
