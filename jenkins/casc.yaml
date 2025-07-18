@@ -1,5 +1,17 @@
 jenkins:
-  systemMessage: "Configuration de Jenkins avec Node.js et Maven"
+  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab"
+  numExecutors: 2
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "gitlab-credentials"
+              username: ${GITLAB_USERNAME}
+              password: ${GITLAB_TOKEN}
+              description: "Identifiants pour accéder à GitLab"
 
 tool:
   nodejs:
