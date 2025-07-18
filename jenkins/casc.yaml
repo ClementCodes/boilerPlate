@@ -1,4 +1,16 @@
 jenkins:
-  systemMessage: "Jenkins configured automatically by Configuration as Code plugin!"
-  numExecutors: 2 # Exemple: nombre d'exécuteurs, vous pouvez ajuster
+  systemMessage: "Configuration de Jenkins avec Node.js et Maven"
 
+tool:
+  nodejs:
+    installations:
+      - name: "NodeJS"
+        properties:
+          - installSource:
+              installers:
+                - nodeJSInstaller:
+                    id: "18.12.1" # Version de Node.js
+  maven:
+    installations:
+      - name: "M3"
+        home: "/opt/maven" # Assurez-vous que ce chemin correspond à l'installation de Maven dans votre conteneur Docker
