@@ -1,5 +1,5 @@
 jenkins:
-  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab et job scripts et username et git et node js"
+  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab et job scripts et username et git et node js et maven"
   numExecutors: 2
 
 credentials:
