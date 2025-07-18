@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         maven 'M3' // Utilise l'installation Maven nommée 'M3'
-        nodejs 'NodeJS 18' // Utilise l'installation Node.js nommée 'NodeJS 18'
+        nodejs 'NodeJS' // Utilise l'installation Node.js nommée 'NodeJS 18'
     }
 
     stages {

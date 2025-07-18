@@ -1,5 +1,5 @@
 jenkins:
-  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab"
+  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab et job scripts et username et git et node js"
   numExecutors: 2
 
 credentials:
@@ -26,3 +26,21 @@ tool:
     installations:
       - name: "M3"
         home: "/opt/maven" # Assurez-vous que ce chemin correspond à l'installation de Maven dans votre conteneur Docker
+# jobs:
+#   - script: >
+#       pipelineJob('Pipeline-Exemple') {
+#         definition {
+#           cpsScm {
+#             scm {
+#               git {
+#                 remote {
+#                   url('git@gitlab.com:clementwork/pokes.git')
+#                   credentials('gitlab-credentials')
+#                 }
+#                 branch('develop')
+#               }
+#             }
+#             scriptPath('Jenkinsfile') # Assurez-vous que ce fichier existe dans votre dépôt
+#           }
+#         }
+#       }
