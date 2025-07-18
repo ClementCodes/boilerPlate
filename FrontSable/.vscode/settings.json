@@ -1,0 +1,11 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#42a5f5",
+    "titleBar.activeForeground": "#ffffff",
+    "activityBar.background": "#42a5f5",
+    "statusBar.background": "#42a5f5",
+    "statusBar.foreground": "#ffffff"
+  }
+}

@@ -2,12 +2,174 @@
 
 Ce projet est une application web "full-stack" conteneurisée avec Docker et configurée pour l'intégration continue avec Jenkins.
 
-## Structure du Projet
+## Architecture et Scénario de Déploiement
 
-*   **`backSable/`**: Backend de l'application (Java Spring Boot, Maven).
-*   **`FrontSable/`**: Frontend de l'application (Angular).
-*   **`jenkins/`**: Configuration pour Jenkins (CI/CD).
-*   **`docker-compose.yml`**: Fichier de configuration Docker Compose pour orchestrer tous les services.
+### 1. Composants de l'Architecture
+
+L'application est divisée en plusieurs services conteneurisés qui fonctionnent ensemble :
+
+*   **Frontend (`FrontSable`)** :
+    *   **Technologie** : Angular.
+    *   **Rôle** : Interface utilisateur web (UI) pour les utilisateurs finaux.
+    *   **Conteneur** : `pokes-frontend-1`. Il est servi par un serveur de développement Nginx.
+
+*   **Backend (`backSable`)** :
+    *   **Technologie** : Java Spring Boot.
+    *   **Rôle** : Fournit une API RESTful pour la logique métier et la communication avec la base de données.
+    *   **Conteneur** : `pokes-backend-1`.
+
+*   **Base de Données (`db`)** :
+    *   **Technologie** : PostgreSQL.
+    *   **Rôle** : Stockage persistant des données de l'application.
+    *   **Conteneur** : `pokes-db-1`.
+
+*   **Intégration Continue (`jenkins`)** :
+    *   **Technologie** : Jenkins.
+    *   **Rôle** : Automatise le processus de build, de test et de déploiement de l'application.
+    *   **Conteneur** : `pokes-jenkins-1`.
+
+### 2. Scénario de Déploiement et d'Interaction
+
+Le diagramme ci-dessous illustre comment les différents composants interagissent dans un environnement de développement et de CI/CD :
+
+```mermaid
+graph TD
+    subgraph "Machine Hôte (Développeur)"
+        A[Développeur] --> B{Code Source}
+        B --> C{Git}
+        C --> D[Jenkins]
+    end
+
+    subgraph "Docker"
+        subgraph "Réseau Docker"
+            E[Frontend: Angular] -- Requêtes HTTP --> F[Backend: Spring Boot]
+            F -- Accès Données --> G[DB: PostgreSQL]
+        end
+    end
+
+    D -- Déclenche Build --> H{Pipeline Jenkins}
+    subgraph "Processus CI/CD dans Jenkins"
+        H -- 1. Build Backend --> I[Maven Build]
+        I -- 2. Build Frontend --> J[npm Build]
+        J -- 3. Crée Image Docker --> K[Docker Build]
+        K -- 4. Déploie Conteneur --> L[Déploiement Docker]
+    end
+
+    L --> E
+    L --> F
+
+    A -- Accède à --> E
+```
+
+**Flux de travail typique** :
+
+1.  **Développement Local** : Le développeur modifie le code source du `Frontend` ou du `Backend` sur sa machine.
+2.  **Contrôle de Version** : Les modifications sont commitées et poussées sur un dépôt Git (par exemple, GitHub, GitLab).
+3.  **Déclenchement du Pipeline** : Jenkins détecte les nouvelles modifications dans le dépôt Git et déclenche automatiquement un pipeline de build.
+4.  **Build du Backend** : Jenkins utilise Maven pour compiler le code Java, exécuter les tests et packager l'application Spring Boot dans un fichier `.jar`.
+5.  **Build du Frontend** : Jenkins utilise Node.js/npm pour compiler l'application Angular.
+6.  **Création des Images Docker** : Le pipeline Jenkins construit de nouvelles images Docker pour le frontend et le backend, en intégrant les artefacts de build (le `.jar` et les fichiers statiques d'Angular).
+7.  **Déploiement** : Jenkins déploie les nouvelles images en tant que conteneurs dans l'environnement Docker, remplaçant les anciennes versions.
+8.  **Accès Utilisateur** : L'utilisateur accède à l'application mise à jour via le service frontend.
+
+## Structure des Dossiers du Projet
+
+Voici une vue détaillée de l'arborescence du projet :
+
+```
+C:.
+│   docker-compose.yml
+│   Jenkinsfile
+│   package.json
+│   README.md
+│
+├───.vscode
+│       settings.json
+│
+├───backSable
+│   │   .gitattributes
+│   │   .gitignore
+│   │   .trigger
+│   │   Dockerfile
+│   │   Dockerfile.dev
+│   │   Jenkinsfile
+│   │   mvnw
+│   │   mvnw.cmd
+│   │   pom.xml
+│   │   README.md
+│   │
+│   ├───.mvn
+│   │   └───wrapper
+│   │           maven-wrapper.properties
+│   │
+│   ├───.vscode
+│   │       launch.json
+│   │       settings.json
+│   │
+│   └───src
+│       ├───main
+│       │   ├───java
+│       │   │   └───com
+│       │   │       └───sable
+│       │   │           └───sable
+│       │   │                   SableApplication.java
+│       │   │                   WelcomeController.java
+│       │   │
+│       │   └───resources
+│       │           application.properties
+│       │
+│       └───test
+│           └───java
+│               └───com
+│                   └───sable
+│                       └───sable
+│                               SableApplicationTests.java
+│
+├───FrontSable
+│   │   .editorconfig
+│   │   .gitignore
+│   │   angular.json
+│   │   Dockerfile
+│   │   package-lock.json
+│   │   package.json
+│   │   README.md
+│   │   tsconfig.app.json
+│   │   tsconfig.json
+│   │   tsconfig.spec.json
+│   │
+│   ├───.vscode
+│   │       extensions.json
+│   │       launch.json
+│   │       tasks.json
+│   │
+│   ├───public
+│   │       favicon.ico
+│   │
+│   └───src
+│       │   index.html
+│       │   main.ts
+│       │   styles.scss
+│       │
+│       └───app
+│           │   app.config.ts
+│           │   app.html
+│           │   app.routes.ts
+│           │   app.scss
+│           │   app.spec.ts
+│           │   app.ts
+│           │   welcome.service.ts
+│           │
+│           ├───features
+│           └───shared
+├───jenkins
+│       casc.yaml
+│       Dockerfile
+│       plugins.txt
+│
+└───Lire
+        gemini.md
+        log.txt
+```
 
 ## Prérequis
 
@@ -43,7 +205,7 @@ docker-compose up --build frontend
     ```
 
 3.  **Démarrer Jenkins** :
-    Ouvrez un **nouveau** terminal VS Code et exécutez :
+    Ouvrez un **nouveau** terminal VS Code et exécuteutez :
     ```bash
 docker-compose up --build jenkins
     ```

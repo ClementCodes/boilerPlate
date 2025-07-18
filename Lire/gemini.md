@@ -200,3 +200,15 @@ Nous avons rencontré plusieurs problèmes lors de la configuration de Jenkins p
 
 1.  **Confirmer le succès de la dernière reconstruction Docker :** Vérifier que l'image Jenkins a été reconstruite avec succès et que l'utilisateur `jenkins` a les permissions Docker nécessaires.
 2.  **Relancer le pipeline Jenkins :** Exécuter le job `pokes-full-pipeline` et analyser la sortie de la console pour voir si le build de l'image Docker du frontend réussit.
+
+## 8. Prochains Objectifs de Développement
+
+### Exploration des Signals Angular
+
+L'objectif principal pour les prochaines sessions de développement est d'explorer et d'intégrer les **Signals Angular** dans l'application `FrontSable`.
+
+Les points clés à aborder sont :
+*   **Compréhension :** Étudier le fonctionnement des Signals, leurs avantages par rapport à RxJS/Observables pour la gestion d'état simple, et les cas d'usage pertinents.
+*   **Implémentation :** Refactoriser un ou plusieurs composants existants pour remplacer la détection de changement basée sur `zone.js` et les `Observables` par une gestion d'état réactive basée sur les `signals`.
+*   **Services :** Adapter les services (comme `welcome.service.ts`) pour qu'ils exposent des `signals` plutôt que des `Observables` lorsque c'est approprié.
+*   **Performance :** Analyser l'impact sur la performance et la simplification du code.

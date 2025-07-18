@@ -1,0 +1,23 @@
+<div class="notes-container">
+  <h2>Notes (Signals)</h2>
+
+  <div class="note-form">
+    <input type="text" [(ngModel)]="newNoteTitle" placeholder="Title" />
+    <textarea [(ngModel)]="newNoteContent" placeholder="Content"></textarea>
+    <button *ngIf="!editingNoteId()" (click)="addNote()">Add Note</button>
+    <button *ngIf="editingNoteId()" (click)="updateNote()">Update Note</button>
+    <button *ngIf="editingNoteId()" (click)="cancelEdit()">Cancel</button>
+  </div>
+
+  <div class="notes-list">
+    <div *ngFor="let note of notes()" class="note-item">
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.content }}</p>
+      <div class="note-actions">
+        <button (click)="editNote(note)">Edit</button>
+        <button (click)="deleteNote(note.id!)">Delete</button>
+      </div>
+    </div>
+    <p *ngIf="notes().length === 0">No notes found.</p>
+  </div>
+</div>

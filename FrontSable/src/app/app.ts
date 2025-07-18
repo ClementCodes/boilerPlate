@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; // Remplace RouterOutlet
+import { NotesSignalsComponent } from './features/notes-signals/notes-signals.component';
 import { WelcomeService } from './welcome.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterModule], // ✅ modules Angular valides
+  imports: [CommonModule, RouterModule, NotesSignalsComponent], // ✅ modules Angular valides
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
