@@ -1,28 +1,23 @@
-import { Component, OnInit, inject, computed, signal } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router'; // Remplace RouterOutlet
+import { RouterModule } from '@angular/router';
 import { NotesSignalsComponent } from './features/notes-signals/notes-signals.component';
-import { WelcomeService } from './welcome.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterModule, NotesSignalsComponent], // ✅ modules Angular valides
+  imports: [CommonModule, RouterModule, NotesSignalsComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
-  protected title = 'frontsable';
+  private translate = inject(TranslateService);
 
-  // Déclaré sans initialisation directe
-  welcomeMessage = signal<string>(''); // valeur initiale vide
-
-  private welcomeService = inject(WelcomeService); // ✅ méthode moderne d'injection
-
-  ngOnInit(): void {
-    this.welcomeService.fetchWelcomeMessage();
-
-    // Synchronise le signal local avec celui du service
-    this.welcomeMessage = this.welcomeService.welcomeMessage;
+  constructor() {
+    this.translate.setDefaultLang('fr-FR');
+    this.translate.use('fr-FR');
   }
+
+  ngOnInit(): void { }
 }
