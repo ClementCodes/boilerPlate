@@ -6,6 +6,11 @@ import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RegisterRequest } from '../../shared/models/auth.model';
 
+/**
+ * Validateur personnalisé pour vérifier si les mots de passe correspondent.
+ * @param control Le contrôle de formulaire à valider.
+ * @returns Un objet d'erreur si les mots de passe ne correspondent pas, sinon null.
+ */
 export function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password');
   const confirmPassword = control.get('confirmPassword');
@@ -17,6 +22,10 @@ export function passwordMatchValidator(control: AbstractControl): ValidationErro
   return password.value === confirmPassword.value ? null : { passwordMismatch: true };
 }
 
+/**
+ * Composant d'enregistrement utilisateur.
+ * Gère le formulaire d'enregistrement réactif et l'interaction avec le service d'authentification.
+ */
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -33,6 +42,9 @@ export class RegisterComponent implements OnInit {
 
   constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) { }
 
+  /**
+   * Initialise le formulaire d'enregistrement avec les validateurs requis et le validateur de correspondance des mots de passe.
+   */
   ngOnInit(): void {
     this.registerForm = this.fb.group({
       username: ['', Validators.required],
@@ -41,6 +53,10 @@ export class RegisterComponent implements OnInit {
     }, { validators: passwordMatchValidator });
   }
 
+  /**
+   * Gère la soumission du formulaire d'enregistrement.
+   * Valide le formulaire, affiche les indicateurs de chargement et gère les réponses de l'API.
+   */
   onSubmit(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();

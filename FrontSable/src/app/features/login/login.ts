@@ -6,6 +6,10 @@ import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LoginRequest } from '../../shared/models/auth.model';
 
+/**
+ * Composant de connexion utilisateur.
+ * Gère le formulaire de connexion réactif et l'interaction avec le service d'authentification.
+ */
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -21,6 +25,9 @@ export class LoginComponent implements OnInit {
 
   constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) { }
 
+  /**
+   * Initialise le formulaire de connexion avec les validateurs requis.
+   */
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       username: ['', Validators.required],
@@ -28,6 +35,10 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /**
+   * Gère la soumission du formulaire de connexion.
+   * Valide le formulaire, affiche les indicateurs de chargement et gère les réponses de l'API.
+   */
   onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
