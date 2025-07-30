@@ -7,5 +7,28 @@
     "statusBar.background": "#c12412",
     "statusBar.foreground": "#ffffff"
   },
-  "java.compile.nullAnalysis.mode": "automatic"
+  "java.compile.nullAnalysis.mode": "automatic",
+  
+  // Configuration Java CORRIGÉE pour Scoped OpenJDK 21
+  "java.jdt.ls.java.home": "C:\\Users\\mrdom\\scoop\\apps\\openjdk21\\current",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:\\Users\\mrdom\\scoop\\apps\\openjdk21\\current",
+      "default": true
+    }
+  ],
+  
+  // Configuration Maven pour utiliser le bon Java
+  "maven.terminal.useJavaHome": true,
+  "maven.terminal.customEnv": [
+    {
+      "environmentVariable": "JAVA_HOME",
+      "value": "C:\\Users\\mrdom\\scoop\\apps\\openjdk21\\current"
+    }
+  ],
+  
+  // Configuration projet Java
+  "java.import.maven.enabled": true,
+  "java.project.importOnFirstTimeStartup": "automatic"
 }
