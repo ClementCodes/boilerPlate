@@ -1,10 +1,11 @@
 {
-    "java.project.autobuild.enabled": true,
-    "workbench.colorCustomizations": {
+  "java.project.autobuild.enabled": true,
+  "workbench.colorCustomizations": {
     "titleBar.activeBackground": "#902108",
     "titleBar.activeForeground": "#ffffff",
     "activityBar.background": "#cf350e",
     "statusBar.background": "#c12412",
     "statusBar.foreground": "#ffffff"
-  }
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
 }
