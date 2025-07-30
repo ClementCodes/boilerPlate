@@ -26,21 +26,24 @@ tool:
     installations:
       - name: "M3"
         home: "/opt/maven" # Assurez-vous que ce chemin correspond à l'installation de Maven dans votre conteneur Docker
-# jobs:
-#   - script: >
-#       pipelineJob('Pipeline-Exemple') {
-#         definition {
-#           cpsScm {
-#             scm {
-#               git {
-#                 remote {
-#                   url('git@gitlab.com:clementwork/pokes.git')
-#                   credentials('gitlab-credentials')
-#                 }
-#                 branch('develop')
-#               }
-#             }
-#             scriptPath('Jenkinsfile') # Assurez-vous que ce fichier existe dans votre dépôt
-#           }
-#         }
-#       }
+jobs:
+  - script: >
+      pipelineJob('pokes-main-pipeline') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://gitlab.com/clementwork/pokes.git') // Assurez-vous que c'est l'URL correcte de votre dépôt
+                  credentials('gitlab-credentials')
+                }
+                branch('main') // Ou la branche par défaut de votre dépôt
+              }
+            }
+            scriptPath('Jenkinsfile') # Le Jenkinsfile à la racine de votre dépôt
+          }
+        }
+        triggers {
+          scm('H/5 * * * *') // Poll SCM every 5 minutes (adjust as needed)
+        }
+      }
