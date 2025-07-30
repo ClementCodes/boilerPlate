@@ -1,25 +1,79 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../shared/services/auth.service';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { RegisterRequest } from '../../shared/models/auth.model';
+
+export function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+  const password = control.get('password');
+  const confirmPassword = control.get('confirmPassword');
+
+  if (!password || !confirmPassword) {
+    return null;
+  }
+
+  return password.value === confirmPassword.value ? null : { passwordMismatch: true };
+}
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './register.html',
   styleUrls: ['./register.scss']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
 
-  userInfo = { username: '', password: '', roles: ['USER'] };
+  registerForm!: FormGroup;
+  isLoading = false;
+  errorMessage: string | null = null;
+  successMessage: string | null = null;
 
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) { }
+
+  ngOnInit(): void {
+    this.registerForm = this.fb.group({
+      username: ['', Validators.required],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', Validators.required]
+    }, { validators: passwordMatchValidator });
+  }
 
   onSubmit(): void {
-    this.authService.register(this.userInfo).subscribe(() => {
-      this.router.navigate(['/notes-signals']);
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    this.isLoading = true;
+    this.errorMessage = null; // Clear previous errors
+    this.successMessage = null; // Clear previous success messages
+
+    const userInfo: RegisterRequest = {
+      username: this.registerForm.value.username,
+      password: this.registerForm.value.password,
+      roles: ['USER'] // Default role
+    };
+
+    this.authService.register(userInfo).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.successMessage = 'Registration successful! Redirecting to login...';
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000); // Redirect after 2 seconds
+      },
+      error: (error: HttpErrorResponse) => {
+        this.isLoading = false;
+        if (error.status === 409) { // Conflict, e.g., username already exists
+          this.errorMessage = 'Username already exists. Please choose a different one.';
+        } else {
+          this.errorMessage = 'An unexpected error occurred during registration. Please try again later.';
+        }
+        console.error('Registration error:', error);
+      }
     });
   }
 }

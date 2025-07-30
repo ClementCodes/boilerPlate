@@ -1,5 +1,63 @@
 # Projet Pokes
 
+
+Spring (Java)
+Injection de dépendances : Privilégiez l’injection par constructeur plutôt que par champs ou setters. Cela améliore la testabilité et l’immuabilité du code.
+
+Annotations adaptées : Utilisez @Service, @Repository, @Component pour clarifier le rôle de chaque classe et favoriser une architecture claire.
+
+Configuration claire : Séparez la configuration (ex : fichiers properties, YAML) de la logique métier.
+
+SOLID & Clean Code : Respectez les principes SOLID et écrivez un code lisible, bien indenté, et documenté pour la maintenance et les évolutions.
+
+Tests unitaires : Couvrez la logique métier à l’aide de tests unitaires (JUnit 5, Mockito…), et favorisez les tests d’intégration pour les composants critiques.
+
+Gestion du cycle de vie : Gérez correctement le cycle de vie des beans avec les annotations appropriées et tenez compte des scopes (singleton, prototype, etc.).
+
+Java (général)
+Conventions : Suivez strictement les conventions de nommage Java (camelCase, PascalCase, etc.), clarifiez vos intentions dans le code.
+
+Profilage & performance : Optimisez en profilant le code (outils comme VisualVM), choisissez les bonnes structures de données, évitez la création excessive d’objets.
+
+Documentation : Utilisez JavaDoc pour documenter méthodes, classes, paramètres et exceptions.
+
+Automatisation : Automatisez les builds et pipelines (Maven, Gradle, CI/CD).
+
+Angular 20
+Respect des guides de style : Suivez le guide de style officiel Angular pour la structure des fichiers, le nommage des composants, modules, services, etc.
+
+Réactivité moderne : Utilisez les nouvelles fonctionnalités comme les signals, l’hydratation incrémentale, le rendu zoneless pour de meilleures performances et une expérience utilisateur optimisée.
+
+Types robustes : Typage strict, vérification statique et diagnostics avancés, pour prévenir les erreurs courantes.
+
+Utilisation efficace des templates : Profitez des expressions de template modernes et des diagnostics dans vos templates pour éviter les bugs et améliorer la maintenabilité.
+
+Tests et outillage : Tirez parti d’outils comme Angular DevTools et rédigez des tests unitaires pour chaque composant/service.
+
+SQL
+Lisibilité : Majusculez les mots-clés SQL, soignez l’indentation et structurez vos requêtes pour qu’elles soient lisibles et faciles à maintenir.
+
+Sécurité : Utilisez les requêtes préparées pour éviter les injections SQL et contrôlez les droits d’accès aux données.
+
+Efficacité : Préférez les jointures appropriées plutôt que des sous-requêtes inutilement complexes. Optimisez l’ordre des clauses (SELECT, FROM, WHERE, GROUP BY, ORDER BY).
+
+Documentation et conventions : Ajoutez des commentaires sur les requêtes complexes et adoptez des conventions de nommage cohérentes pour tables et colonnes.
+
+Formations et veille : Actualisez régulièrement vos connaissances car les SGBD et les standards évoluent rapidement.
+
+TypeScript
+Mode strict : Activez le mode strict dans tsconfig.json pour un typage fort et préventif.
+
+Types explicites : Préférez les types explicites aux inférences, notamment sur les entrées/sorties de fonctions et les variables critiques.
+
+Utilisation des interfaces & types : Privilégiez interfaces, types, énumérations pour structurer vos modèles de données et éviter d’utiliser le type any.
+
+Modularité : Organisez le code en modules bien identifiés pour favoriser la réutilisabilité et la lisibilité.
+
+Tests et documentation : Rédigez des tests unitaires (ex : Jest), documentez le code et exploitez les outils TypeScript pour la génération de documentation.
+
+Veille technique : Typescript et l’écosystème évoluent très vite, suivez les nouveautés régulièrement.
+
 Ce projet est une application web "full-stack" conteneurisée avec Docker et configurée pour l'intégration continue avec Jenkins.
 
 ## Architecture et Scénario de Déploiement
