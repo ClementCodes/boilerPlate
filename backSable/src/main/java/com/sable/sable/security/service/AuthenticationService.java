@@ -11,6 +11,10 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service de gestion de l'authentification et de l'enregistrement des utilisateurs.
+ * Utilise JWT pour la génération de tokens.
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthenticationService {
@@ -19,6 +23,13 @@ public class AuthenticationService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
+    /**
+     * Enregistre un nouvel utilisateur dans le système.
+     * Le mot de passe est encodé avant d'être sauvegardé.
+     * Un token JWT est généré pour le nouvel utilisateur.
+     * @param request Les informations d'enregistrement de l'utilisateur (nom d'utilisateur, mot de passe, rôles).
+     * @return Une réponse d'authentification contenant le token JWT.
+     */
     public AuthenticationResponse register(RegisterRequest request) {
         var user = User.builder()
                 .username(request.getUsername())
@@ -32,6 +43,13 @@ public class AuthenticationService {
                 .build();
     }
 
+    /**
+     * Authentifie un utilisateur existant.
+     * Vérifie les identifiants fournis et génère un token JWT si l'authentification est réussie.
+     * @param request Les informations d'authentification de l'utilisateur (nom d'utilisateur, mot de passe).
+     * @return Une réponse d'authentification contenant le token JWT.
+     * @throws org.springframework.security.core.AuthenticationException si l'authentification échoue.
+     */
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(

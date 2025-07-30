@@ -15,6 +15,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Service pour la génération, la validation et l'extraction d'informations des JSON Web Tokens (JWT).
+ */
 @Service
 public class JwtService {
 
@@ -23,19 +26,42 @@ public class JwtService {
     @Value("${application.security.jwt.expiration}")
     private long jwtExpiration;
 
+    /**
+     * Extrait le nom d'utilisateur (sujet) d'un token JWT.
+     * @param token Le token JWT.
+     * @return Le nom d'utilisateur extrait du token.
+     */
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
+    /**
+     * Extrait une revendication spécifique d'un token JWT.
+     * @param token Le token JWT.
+     * @param claimsResolver La fonction pour résoudre la revendication souhaitée à partir des revendications du token.
+     * @param <T> Le type de la revendication à extraire.
+     * @return La revendication extraite.
+     */
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);
     }
 
+    /**
+     * Génère un token JWT pour un utilisateur donné sans revendications supplémentaires.
+     * @param userDetails Les détails de l'utilisateur pour lequel générer le token.
+     * @return Le token JWT généré.
+     */
     public String generateToken(UserDetails userDetails) {
         return generateToken(new HashMap<>(), userDetails);
     }
 
+    /**
+     * Génère un token JWT pour un utilisateur donné avec des revendications supplémentaires.
+     * @param extraClaims Les revendications supplémentaires à inclure dans le token.
+     * @param userDetails Les détails de l'utilisateur pour lequel générer le token.
+     * @return Le token JWT généré.
+     */
     public String generateToken(
             Map<String, Object> extraClaims,
             UserDetails userDetails
@@ -56,6 +82,12 @@ public class JwtService {
                 .compact();
     }
 
+    /**
+     * Vérifie si un token JWT est valide pour un utilisateur donné.
+     * @param token Le token JWT à valider.
+     * @param userDetails Les détails de l'utilisateur à comparer avec le token.
+     * @return true si le token est valide, false sinon.
+     */
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
