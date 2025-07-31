@@ -1,0 +1,16 @@
+# Fichiers et dossiers à ignorer à la racine
+.env
+.vscode/
+
+# Dossiers de build et de dépendances
+/node_modules/
+/backSable/target/
+/FrontSable/dist/
+/FrontSable/.angular/
+
+# Fichiers de log
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
