@@ -1,49 +1,11 @@
 jenkins:
-  systemMessage: "Configuration de Jenkins avec Node.js, Maven et dépôt GitLab et job scripts et username et git et node js et maven"
-  numExecutors: 2
-
-credentials:
-  system:
-    domainCredentials:
-      - credentials:
-          - usernamePassword:
-              scope: GLOBAL
-              id: "gitlab-credentials"
-              username: ${GITLAB_USERNAME}
-              password: ${GITLAB_TOKEN}
-              description: "Identifiants pour accéder à GitLab"
-
-tool:
-  nodejs:
-    installations:
-      - name: "NodeJS"
-        properties:
-          - installSource:
-              installers:
-                - nodeJSInstaller:
-                    id: "18.12.1" # Version de Node.js
-  maven:
-    installations:
-      - name: "M3"
-        home: "/opt/maven" # Assurez-vous que ce chemin correspond à l'installation de Maven dans votre conteneur Docker
-jobs:
-  - script: >
-      pipelineJob('pokes-main-pipeline') {
-        definition {
-          cpsScm {
-            scm {
-              git {
-                remote {
-                  url('https://gitlab.com/clementwork/pokes.git') // Assurez-vous que c'est l'URL correcte de votre dépôt
-                  credentials('gitlab-credentials')
-                }
-                branch('main') // Ou la branche par défaut de votre dépôt
-              }
-            }
-            scriptPath('Jenkinsfile') # Le Jenkinsfile à la racine de votre dépôt
-          }
-        }
-        triggers {
-          scm('H/5 * * * *') // Poll SCM every 5 minutes (adjust as needed)
-        }
-      }
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          name: "Admin"
+          password: "${ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false

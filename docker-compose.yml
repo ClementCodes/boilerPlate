@@ -61,6 +61,7 @@ services:
       - CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
       - GITLAB_USERNAME=${GITLAB_USERNAME}
       - GITLAB_TOKEN=${GITLAB_TOKEN}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
 
     ports:
       - "8080:8080"
