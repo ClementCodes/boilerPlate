@@ -2,3 +2,8 @@ maven-plugin
 nodejs
 configuration-as-code
 job-dsl
+# Pour gérer les pipelines (ce qui manquait)
+workflow-aggregator:latest
+
+# Pour se connecter à Git
+git:latest
