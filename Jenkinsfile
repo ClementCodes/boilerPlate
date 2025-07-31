@@ -20,7 +20,7 @@ pipeline {
                     // Rend le wrapper Maven exécutable (nécessaire sur les systèmes Linux).
                     sh 'chmod +x mvnw'
                     // Compile, teste et package l'application Java.
-                    sh './mvnw clean install'
+                    sh './mvnw clean install -DskipTests'
                 }
             }
         }

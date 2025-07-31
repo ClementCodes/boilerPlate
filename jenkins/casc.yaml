@@ -9,3 +9,21 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
+
+jobs:
+  - script: >
+      pipelineJob('pokes-pipeline') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('/var/jenkins_home/workspace/pokes')
+                }
+                branches('main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
