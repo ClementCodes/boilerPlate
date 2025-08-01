@@ -1,12 +1,12 @@
 credentials:
   system:
-    stores:
-      system:
-        credentials:
-          - secretText:
+    domainCredentials:
+      - credentials:
+          - string: # <- C'était ici l'erreur
+              scope: GLOBAL
               id: "gitlab-token"
               secret: "${GITLAB_TOKEN}"
-              description: "GitLab token for repository access"
+              description: "GitLab token for repository access by clement"
 
 jenkins:
   securityRealm:
@@ -23,14 +23,15 @@ jenkins:
 jobs:
   - script: |
       pipelineJob('pokes-pipeline') {
-        description('Pipeline CI/CD pour le projet Pokes. Gère le build, les tests et le déploiement du backend et du frontend. La configuration de ce pipeline est gérée par le fichier Jenkinsfile à la racine du projet.')
+        description('...')
         definition {
           cpsScm {
             scm {
               git {
                 remote {
                   url('https://gitlab.com/clementwork/pokes.git')
-                  credentialsId('gitlab-token')
+                  // La correction est ici : credentialsId -> credentials
+                  credentials('gitlab-token')
                 }
                 branches('develop')
               }
