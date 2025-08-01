@@ -7,3 +7,7 @@ workflow-aggregator:latest
 
 # Pour se connecter à Git
 git:latest
+
+# Pour améliorer la visualisation
+dashboard-view:latest
+blueocean:latest
