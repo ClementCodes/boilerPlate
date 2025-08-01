@@ -1,3 +1,13 @@
+credentials:
+  system:
+    stores:
+      system:
+        credentials:
+          - secretText:
+              id: "gitlab-token"
+              secret: "${GITLAB_TOKEN}"
+              description: "GitLab token for repository access"
+
 jenkins:
   securityRealm:
     local:
@@ -11,16 +21,18 @@ jenkins:
       allowAnonymousRead: false
 
 jobs:
-  - script: >
+  - script: |
       pipelineJob('pokes-pipeline') {
+        description('Pipeline CI/CD pour le projet Pokes. Gère le build, les tests et le déploiement du backend et du frontend. La configuration de ce pipeline est gérée par le fichier Jenkinsfile à la racine du projet.')
         definition {
           cpsScm {
             scm {
               git {
                 remote {
-                  url('/var/jenkins_home/workspace/pokes')
+                  url('https://gitlab.com/clementwork/pokes.git')
+                  credentialsId('gitlab-token')
                 }
-                branches('main')
+                branches('develop')
               }
             }
             scriptPath('Jenkinsfile')

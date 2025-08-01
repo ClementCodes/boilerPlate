@@ -5,6 +5,7 @@
 log.txt
 en_cours.txt
 future_evolution.md
+/.env
 
 # Ignore le dossier de données Jenkins
 # C'est crucial pour la portabilité et pour ne pas versionner les données d'exécution
