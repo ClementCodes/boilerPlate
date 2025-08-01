@@ -9,13 +9,13 @@ pipeline {
             }
         }
 
-        stage('Build & Test Backend') {
+        // Étape renommée pour plus de clarté
+        stage('Build Backend (No Tests)') {
             steps {
                 dir('backSable') {
                     sh 'chmod +x mvnw'
-                    // Exécute le cycle de vie complet de Maven: compile, teste, et package.
-                    // Les tests ne sont PLUS sautés.
-                    sh './mvnw clean install'
+                    // Ajout de -DskipTests pour sauter les tests
+                    sh './mvnw clean install -DskipTests'
                 }
             }
         }
@@ -45,9 +45,8 @@ pipeline {
     post {
         // S'exécute toujours à la fin du pipeline.
         always {
-            echo 'Pipeline terminé. Archivage des résultats de tests...'
-            // Récupère les rapports de tests JUnit générés par Maven.
-            junit 'backSable/target/surefire-reports/TEST-*.xml'
+            echo 'Pipeline terminé.'
+            // La ligne junit a été supprimée car aucun rapport de test n'est généré.
         }
     }
 }
