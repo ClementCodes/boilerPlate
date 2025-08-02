@@ -2,182 +2,95 @@
 
 Ce projet est une application web "full-stack" conteneurisée avec Docker et configurée pour l'intégration continue avec Jenkins.
 
-## Structure du Projet
+## Technologies
 
-*   **`backSable/`**: Backend de l'application (Java Spring Boot, Maven).
-*   **`FrontSable/`**: Frontend de l'application (Angular).
-*   **`jenkins/`**: Configuration pour Jenkins (CI/CD).
-*   **`docker-compose.yml`**: Fichier de configuration Docker Compose pour orchestrer tous les services.
+### Backend
+
+*   Java 17
+*   Spring Boot 3.5.3
+*   Maven
+*   PostgreSQL
+*   JWT pour l'authentification
+
+### Frontend
+
+*   Angular 20
+*   Node.js
+*   TypeScript
+
+### DevOps
+
+*   Docker
+*   Jenkins
 
 ## Prérequis
 
-*   **Docker Desktop** : Assurez-vous qu'il est installé et en cours d'exécution.
-*   **VS Code** : Avec l'extension "Extension Pack for Java" pour le développement backend.
+*   Docker Desktop
+*   Node.js (pour les commandes `npm`)
 
-## Démarrage des Services
+## Démarrage
 
-Toutes les commandes doivent être exécutées depuis la **racine du projet** (`C:\Users\mrdom\Documents\WorkSpaces\pokes`).
+1.  **Démarrez tous les services (Backend, Frontend, PostgreSQL, Jenkins) :**
 
-### Démarrer tous les services (Backend, Frontend, PostgreSQL, Jenkins)
-
-```bash
-docker-compose up --build
-```
-*   `--build` : Reconstruit les images Docker si des modifications ont été apportées aux `Dockerfile` ou au code source.
-
-### Démarrer les services individuellement
-
-Vous pouvez démarrer les services séparément, idéal pour le développement où vous voulez voir les logs de chaque partie dans des terminaux distincts.
-
-1.  **Démarrer le Backend (et PostgreSQL)** :
-    Ouvrez un terminal VS Code et exécutez :
     ```bash
-    docker-compose up --build backend
-    ```
-    *   PostgreSQL (`db`) démarrera automatiquement car le backend en dépend.
-
-2.  **Démarrer le Frontend** :
-    Ouvrez un **nouveau** terminal VS Code et exécutez :
-    ```bash
-docker-compose up --build frontend
-    ```
-
-3.  **Démarrer Jenkins** :
-    Ouvrez un **nouveau** terminal VS Code et exécutez :
-    ```bash
-docker-compose up --build jenkins
-    ```
-
-### Arrêter les services
-
-*   Pour arrêter tous les services :
-    ```bash
-docker-compose down
-    ```
-*   Pour arrêter un service spécifique (ex: `backend`) :
-    ```bash
-docker-compose stop backend
-    ```
-
-## Accès aux Services
-
-Une fois les services démarrés, vous pouvez y accéder via votre navigateur ou des outils clients :
-
-*   **Frontend (Angular)** : [http://localhost:4200](http://localhost:4200)
-*   **Backend (Spring Boot)** : [http://localhost:8081](http://localhost:8081)
-*   **Jenkins** : [http://localhost:8080](http://localhost:8080)
-    *   Le mot de passe initial de Jenkins se trouve dans les logs du conteneur Jenkins lors de son premier démarrage, ou dans `/var/jenkins_home/secrets/initialAdminPassword` à l'intérieur du conteneur.
-
-### Connexion à la Base de Données (PostgreSQL)
-
-Vous pouvez vous connecter à la base de données `pokes-db` (PostgreSQL) via un outil comme DBeaver avec les informations suivantes :
-
-*   **Hôte (Host)** : `localhost`
-*   **Port** : `5432`
-*   **Base de données (Database)** : `sable`
-*   **Utilisateur (Username)** : `sable`
-*   **Mot de passe (Password)** : `sable`
-
-## Débogage du Backend (Java) avec VS Code
-
-Le débogage à distance est configuré pour le service `backend`.
-
-1.  **Vérifier `docker-compose.yml`** :
-    Assurez-vous que la section `backend` de votre `docker-compose.yml` contient bien les lignes suivantes pour exposer le port 5005 et activer le débogage JVM :
-    ```yaml
-        ports:
-          - "8081:8080"
-          - "5005:5005" # Port pour le débogage
-        environment:
-          - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
-          - SPRING_DATASOURCE_USERNAME=sable
-          - SPRING_DATASOURCE_PASSWORD=sable
-          - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 # Activer le débogage
-    ```
-    Si vous avez modifié le `docker-compose.yml`, n'oubliez pas de reconstruire et relancer le backend : `docker-compose up -d --build backend`.
-
-2.  **Configuration VS Code (`.vscode/launch.json`)** :
-    Dans le dossier `backSable`, assurez-vous d'avoir un fichier `.vscode/launch.json` avec la configuration suivante :
-    ```json
-    {
-        "version": "0.2.0",
-        "configurations": [
-            {
-                "type": "java",
-                "name": "Debug (Attach) - Remote",
-                "request": "attach",
-                "hostName": "localhost",
-                "port": 5005,
-                "projectName": "sable" // Nom de votre projet Maven
-            }
-        ]
-    }
-    ```
-
-3.  **Lancer le débogage** :
-    *   Assurez-vous que le conteneur `pokes-backend` est en cours d'exécution.
-    *   Dans VS Code, ouvrez un fichier Java dans `backSable`.
-    *   Placez un point d'arrêt.
-    *   Allez dans l'onglet "Run and Debug", sélectionnez "Debug (Attach) - Remote" et cliquez sur le bouton vert "Start Debugging".
-
-## Dépannage courant
-
-*   **Erreur de connexion Docker (`The system cannot find the file specified.`)** :
-    Cela signifie généralement que **Docker Desktop n'est pas en cours d'exécution**. Démarrez Docker Desktop et attendez qu'il soit complètement initialisé.
-
-*   **Erreur réseau Docker (`network ... not found`)** :
-    L'état de Docker peut être incohérent. Essayez de nettoyer :
-    ```bash
-    docker-compose down
-    docker system prune -f # -f pour forcer sans confirmation
     docker-compose up --build
     ```
-*   **Port 5005 non exposé pour le débogage** :
-    Si `docker ps` ne montre pas le port 5005 pour `pokes-backend`, cela signifie que la configuration dans `docker-compose.yml` n'a pas été appliquée. Assurez-vous d'avoir exécuté `docker-compose up -d --build backend` après avoir modifié le fichier.
 
-## Gestion de Version (Git)
+2.  **Accès aux services :**
+    *   **Frontend (Angular)** : [http://localhost:4200](http://localhost:4200)
+    *   **Backend (Spring Boot)** : [http://localhost:8081](http://localhost:8081)
+    *   **Jenkins** : [http://localhost:8080](http://localhost:8080)
 
-Ce projet est versionné avec Git. Voici quelques commandes utiles :
+## Développement
 
-*   **Vérifier le statut des fichiers** :
+### Backend (`backSable`)
+
+*   **Exécuter les tests :**
     ```bash
-    git status
+    cd backSable
+    ./mvnw test
     ```
 
-*   **Ajouter les modifications pour le commit** :
+*   **Construire le projet :**
     ```bash
-    git add .
-    # ou pour un fichier spécifique :
-    # git add path/to/your/file.java
+    cd backSable
+    ./mvnw clean install
     ```
 
-*   **Visualiser les modifications non stagées** :
+### Frontend (`FrontSable`)
+
+*   **Installer les dépendances :**
     ```bash
-    git diff
+    cd FrontSable
+    npm install
     ```
 
-*   **Visualiser les modifications stagées** :
+*   **Lancer le serveur de développement :**
     ```bash
-    git diff --staged
+    cd FrontSable
+    npm start
     ```
 
-*   **Créer un commit** :
+*   **Exécuter les tests :**
     ```bash
-    git commit -m "Votre message de commit descriptif"
+    cd FrontSable
+    npm test
     ```
 
-*   **Voir l'historique des commits** :
+*   **Construire le projet :**
     ```bash
-    git log
+    cd FrontSable
+    npm run build
     ```
 
-*   **Récupérer les dernières modifications du dépôt distant** :
-    ```bash
-    git pull origin main # ou le nom de votre branche principale
-    ```
+## Structure du projet
 
-*   **Envoyer vos modifications vers le dépôt distant** :
-    ```bash
-    git push origin main # ou le nom de votre branche principale
-    ```
-    **Attention** : Ne poussez jamais de modifications sans être sûr de ce que vous faites et sans avoir testé vos changements.
+```
+.
+├── backSable/           # Code source du backend (Spring Boot)
+├── FrontSable/          # Code source du frontend (Angular)
+├── jenkins/             # Configuration de Jenkins
+├── docker-compose.yml   # Configuration des services Docker
+├── Jenkinsfile          # Pipeline Jenkins
+└── README.md            # Ce fichier
+```

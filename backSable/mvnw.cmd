@@ -18,6 +18,19 @@
 @REM under the License.
 @REM ----------------------------------------------------------------------------
 
+
+@REM ----------------------------------------------------------------------------
+@REM --- COMMENTAIRE EXPLICATIF DU PROJET ---
+@REM
+@REM Ce fichier est le "Maven Wrapper" pour Windows (`mvnw.cmd`).
+@REM SON ROLE : Permettre de compiler et construire le projet Java (backend)
+@REM            sans avoir besoin d'installer manuellement Apache Maven.
+@REM
+@REM COMMENT CA MARCHE : Il télécharge et utilise automatiquement la version
+@REM                   exacte de Maven requise par ce projet.
+@REM
+@REM => IL N'EST GENERALEMENT PAS NECESSAIRE DE MODIFIER CE FICHIER.
+@REM ----------------------------------------------------------------------------
 @REM ----------------------------------------------------------------------------
 @REM Apache Maven Wrapper startup batch script, version 3.3.2
 @REM
