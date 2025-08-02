@@ -1,2 +1,43 @@
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "gitlab-token"
+              username: "${GITLAB_USERNAME}"
+              password: "${GITLAB_TOKEN}"
+              description: "GitLab token (as password) for repository access"
+
 jenkins:
-  systemMessage: "Jenkins configured automatically by Configuration as Code plugin!"
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${ADMIN_USERNAME}"
+          name: "Admin"
+          password: "${ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+jobs:
+  - script: |
+      pipelineJob('pokes-pipeline') {
+        description('...')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://gitlab.com/clementwork/pokes.git')
+                  // La correction est ici : credentialsId -> credentials
+                  credentials('gitlab-token')
+                }
+                branches('develop')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

@@ -1,0 +1,29 @@
+# Fichiers et dossiers généraux
+.vscode/
+.idea/
+*.log
+log.txt
+en_cours.txt
+future_evolution.md
+/.env
+
+# Ignore le dossier de données Jenkins
+# C'est crucial pour la portabilité et pour ne pas versionner les données d'exécution
+/jenkins_data/
+
+# Backend (Java / Maven)
+/backSable/target/
+/backSable/pom.xml.tag
+/backSable/pom.xml.releaseBackup
+/backSable/pom.xml.versionsBackup
+/backSable/release.properties
+
+# Frontend (Angular / Node)
+/FrontSable/node_modules/
+/FrontSable/dist/
+/FrontSable/www/
+/FrontSable/.angular/cache/
+/FrontSable/npm-debug.log*
+/FrontSable/yarn-error.log*
+/FrontSable/.env
+/FrontSable/coverage/

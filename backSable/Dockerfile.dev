@@ -1,0 +1,20 @@
+# Utilise une image Maven pour le développement
+FROM maven:3.9.6-eclipse-temurin-21-jammy
+
+# Définit le répertoire de travail dans le conteneur
+WORKDIR /app
+
+# Copie le pom.xml et les sources
+# Ces fichiers seront montés via un volume dans docker-compose.yml,
+# mais c'est une bonne pratique de les copier ici pour le build initial
+COPY pom.xml .
+COPY src ./src
+
+# Expose le port de l'application Spring Boot
+EXPOSE 8080
+
+# Expose le port de débogage
+EXPOSE 5005
+
+# La commande de démarrage sera définie dans docker-compose.yml
+# ENTRYPOINT ["mvn", "spring-boot:run"] # Ne pas définir ici, mais dans docker-compose.yml
