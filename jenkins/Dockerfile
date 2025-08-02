@@ -21,8 +21,8 @@ RUN CONFLICTING_GROUP=$(getent group ${DOCKER_GID} | cut -d: -f1) && \
     groupadd -g ${DOCKER_GID} docker && \
     usermod -aG docker jenkins
 
-# --- Installation de Maven et Node.js 18 ---
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+# --- Installation de Maven et Node.js 20 ---
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
     apt-get install -y nodejs maven && \
     apt-get clean
 
