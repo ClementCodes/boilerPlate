@@ -14,6 +14,13 @@ RUN apt-get update && \
     apt-get update && \
     apt-get install -y docker-ce-cli
 
+
+# --- SECTION AJOUTÉE ---
+# --- Installation de Docker Compose ---
+# On télécharge la dernière version stable de Docker Compose et on la rend exécutable.
+RUN curl -L "https://github.com/docker/compose/releases/download/v2.24.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
+    chmod +x /usr/local/bin/docker-compose
+# -------------------------
 # --- Création du groupe docker avec le GID hôte ---
 ARG DOCKER_GID
 RUN CONFLICTING_GROUP=$(getent group ${DOCKER_GID} | cut -d: -f1) && \
