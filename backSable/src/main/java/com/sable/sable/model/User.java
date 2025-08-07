@@ -1,17 +1,23 @@
 package com.sable.sable.model;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.stream.Collectors;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Représente un utilisateur dans le système d'authentification.
@@ -30,7 +36,7 @@ public class User implements UserDetails {
      */
     @Id
     @GeneratedValue
-    private Integer id;
+    private Long id;
     /**
      * Le nom d'utilisateur (login) de l'utilisateur.
      */
@@ -49,7 +55,9 @@ public class User implements UserDetails {
 
     /**
      * Retourne les autorités (rôles) accordées à l'utilisateur.
-     * @return Une collection de GrantedAuthority représentant les rôles de l'utilisateur.
+     * 
+     * @return Une collection de GrantedAuthority représentant les rôles de
+     *         l'utilisateur.
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -58,6 +66,7 @@ public class User implements UserDetails {
 
     /**
      * Retourne le mot de passe utilisé pour authentifier l'utilisateur.
+     * 
      * @return Le mot de passe de l'utilisateur.
      */
     @Override
@@ -67,6 +76,7 @@ public class User implements UserDetails {
 
     /**
      * Retourne le nom d'utilisateur utilisé pour authentifier l'utilisateur.
+     * 
      * @return Le nom d'utilisateur de l'utilisateur.
      */
     @Override
@@ -76,6 +86,7 @@ public class User implements UserDetails {
 
     /**
      * Indique si le compte de l'utilisateur a expiré.
+     * 
      * @return true si le compte est valide (non expiré), false sinon.
      */
     @Override
@@ -85,6 +96,7 @@ public class User implements UserDetails {
 
     /**
      * Indique si le compte de l'utilisateur est verrouillé.
+     * 
      * @return true si le compte n'est pas verrouillé, false sinon.
      */
     @Override
@@ -94,6 +106,7 @@ public class User implements UserDetails {
 
     /**
      * Indique si les identifiants de l'utilisateur (mot de passe) ont expiré.
+     * 
      * @return true si les identifiants sont valides (non expirés), false sinon.
      */
     @Override
@@ -103,6 +116,7 @@ public class User implements UserDetails {
 
     /**
      * Indique si l'utilisateur est activé ou désactivé.
+     * 
      * @return true si l'utilisateur est activé, false sinon.
      */
     @Override

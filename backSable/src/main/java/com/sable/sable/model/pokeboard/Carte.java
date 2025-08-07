@@ -34,5 +34,5 @@ public class Carte {
     // La carte appartient à une liste
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "liste_id", nullable = false)
-    private String liste;
+    private Liste liste;
 }

@@ -1,6 +1,6 @@
 package com.sable.sable.model.pokeboard;
 
-import java.util.ArrayList; // <-- On importe ton User existant
+import java.util.ArrayList;
 import java.util.List;
 
 import com.sable.sable.model.User;
@@ -21,28 +21,32 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(name = "tableaux") // C'est le nom de la table en base de données
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Entity // Indique à JPA que cette classe est une table en base de données.
+@Table(name = "tableaux") // Spécifie le nom exact de la table.
+@Data // Annotation de Lombok qui génère getters, setters, etc.
+@Builder // Annotation Lombok pour créer des objets facilement (pattern Builder).
+@NoArgsConstructor // Génère un constructeur sans arguments
+@AllArgsConstructor // Génère un constructeur avec tous les arguments.
 public class Tableau {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id // Marque ce champ comme la clé primaire (identifiant unique).
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // L'ID sera auto-généré par la base de données.
+	private Long id;
 
-    @Column(nullable = false)
-    private String nom;
+	@Column(nullable = false) // Mappe ce champ à une colonne. `nullable=false` la rend obligatoire.
+	private String nom;
 
-    // Chaque tableau appartient à UN propriétaire (User)
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User proprietaire;
+	// --- Relations ---
 
-    // Un tableau peut avoir PLUSIEURS listes
-    @OneToMany(mappedBy = "tableau", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Liste> listes = new ArrayList<>();
+	@ManyToOne(fetch = FetchType.LAZY) // Définit une relation "plusieurs-à-un" : plusieurs tableaux pour UN
+	// utilisateur.
+	@JoinColumn(name = "user_id", nullable = false) // Spécifie la colonne qui fait le lien (la clé étrangère) et qui s
+													// 'appellera donc user_id'.
+	private User proprietaire;
+
+	@OneToMany(mappedBy = "tableau", cascade = CascadeType.ALL, orphanRemoval = true) // Définit une relation
+	// "un-à-plusieurs" : un tableau
+	// pour PLUSIEURS listes.
+	@Builder.Default // Assure que la liste est bien initialisée à une liste vide.
+	private List<Liste> listes = new ArrayList<>();
 }
