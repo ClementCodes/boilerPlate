@@ -3,7 +3,7 @@ package com.sable.sable.repository.pokeboard;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.sable.sable.model.pokeboard.Liste;
+import com.sable.sable.pokeboard.domain.model.Liste;
 
 @Repository
 public interface ListeRepository extends JpaRepository<Liste, Long> {

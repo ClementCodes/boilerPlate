@@ -3,7 +3,7 @@ package com.sable.sable.repository.pokeboard;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.sable.sable.model.pokeboard.Carte;
+import com.sable.sable.pokeboard.domain.model.Carte;
 
 @Repository
 public interface CarteRepository extends JpaRepository<Carte, Long> {
