@@ -1,6 +1,6 @@
 package com.sable.sable.pokeboard.domain.port.in;
 
-import com.sable.sable.dto.pokeboard.TableauDetailDTO;
+import com.sable.sable.pokeboard.adapter.in.web.dto.TableauDetailDTO;
 
 /**
  * Port d'entrée (Driving Port) pour les cas d'utilisation liés aux Tableaux.

@@ -3,7 +3,7 @@ package com.sable.sable.pokeboard.adapter.out.persistence.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.sable.sable.model.User;
+import com.sable.sable.auth.adapter.out.persistence.entity.UserEntity;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -44,7 +44,7 @@ public class TableauEntity {
 	// architecture.
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "user_id", nullable = false)
-	private User proprietaire;
+	private UserEntity proprietaire;
 
 	// TODO: Le type de cette liste devrait être List<ListeEntity>
 	@OneToMany(mappedBy = "tableau", cascade = CascadeType.ALL, orphanRemoval = true)

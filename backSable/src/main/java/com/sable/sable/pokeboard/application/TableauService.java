@@ -1,8 +1,8 @@
 package com.sable.sable.pokeboard.application;
 
-import com.sable.sable.dto.pokeboard.CarteDTO;
-import com.sable.sable.dto.pokeboard.ListeDetailDTO;
-import com.sable.sable.dto.pokeboard.TableauDetailDTO;
+import com.sable.sable.pokeboard.adapter.in.web.dto.CarteDTO;
+import com.sable.sable.pokeboard.adapter.in.web.dto.ListeDetailDTO;
+import com.sable.sable.pokeboard.adapter.in.web.dto.TableauDetailDTO;
 import com.sable.sable.pokeboard.domain.model.Tableau;
 import com.sable.sable.pokeboard.domain.port.in.TableauUseCase;
 import com.sable.sable.pokeboard.domain.port.out.TableauRepositoryPort;
