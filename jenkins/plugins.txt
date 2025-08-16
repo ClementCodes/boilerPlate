@@ -11,3 +11,4 @@ git:latest
 # Pour améliorer la visualisation
 dashboard-view:latest
 blueocean:latest
+pipeline-stage-view:latest
