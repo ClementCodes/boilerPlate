@@ -30,5 +30,6 @@
   
   // Configuration projet Java
   "java.import.maven.enabled": true,
-  "java.project.importOnFirstTimeStartup": "automatic"
+  "java.project.importOnFirstTimeStartup": "automatic",
+  "java.configuration.updateBuildConfiguration": "automatic"
 }
