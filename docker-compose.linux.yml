@@ -1,0 +1,7 @@
+# Contenu de compose.linux.yml
+services:
+  backend:
+    network_mode: "host"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/sable
+
