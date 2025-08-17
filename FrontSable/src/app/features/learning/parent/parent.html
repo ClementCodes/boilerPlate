@@ -1,0 +1,9 @@
+<div class="parent-container">
+    <h2>Je suis le Composant Parent 👨‍👩‍👧</h2>
+    <p>Ma donnée originale (le signal) est : <strong>{{ nomUtilisateur() }}</strong></p>
+</div>
+
+<hr>
+
+<app-child [nom]="nomUtilisateur()" (demandeChangementNom)="onNomChange($event)">
+</app-child>
