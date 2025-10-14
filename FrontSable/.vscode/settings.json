@@ -1,4 +1,5 @@
 {
+  // Dans votre settings.json, remplacez l'ancien chemin par le nouveau :
   "java.configuration.updateBuildConfiguration": "automatic",
   "java.compile.nullAnalysis.mode": "automatic",
   "workbench.colorCustomizations": {

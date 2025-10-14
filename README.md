@@ -62,6 +62,8 @@ Le projet est conçu pour être lancé avec une seule commande grâce à Docker 
 
 ## Architecture Détaillée
 
+Le backend est conçu en suivant les principes de l'architecture hexagonale (ou Clean Architecture), assurant une séparation claire des préoccupations et une grande testabilité.
+
 ### Authentification et Sécurité (JWT)
 
 Le processus d'authentification est sécurisé de bout en bout :
@@ -87,6 +89,21 @@ Le routage de l'application est défini dans `app.routes.ts`.
 -   `/login` : Affiche le composant de connexion.
 -   `/register` : Affiche le composant d'inscription.
 -   `/notes` : Affiche la liste des notes de l'utilisateur. Cette route est protégée par le `AuthGuard`. Si un utilisateur non authentifié tente d'y accéder, il est automatiquement redirigé vers la page `/login`.
+
+#### Modèles de Données et Entités
+
+Le backend utilise une approche de modélisation de données distincte pour le domaine métier et la persistance.
+
+*   **Modèles du Domaine (`domain/model/`)** : Représentent le cœur de l'application, indépendants de la base de données. Par exemple, `User.java`, `Note.java`, `Carte.java`, `Liste.java`, `Tableau.java`.
+*   **Entités de Persistance (`adapter/out/persistence/entity/`)** : Mappées aux tables de la base de données via JPA. Elles sont utilisées pour les opérations de lecture/écriture en base. Par exemple, `UserEntity.java`, `NoteEntity.java`, `CarteEntity.java`, `ListeEntity.java`, `TableauEntity.java`. Des mappers (`adapter/out/persistence/mapper/`) assurent la conversion entre les modèles du domaine et les entités de persistance.
+
+**Détails sur le module Pokeboard :**
+
+Le module `pokeboard` gère l'organisation des cartes dans des tableaux, similaire à un outil de gestion de projet visuel :
+
+*   **`Tableau`** : Représente un tableau principal. Un `Tableau` contient plusieurs `Listes`.
+*   **`Liste`** : Représente une colonne ou une liste au sein d'un `Tableau`. Une `Liste` contient plusieurs `Cartes`.
+*   **`Carte`** : Représente un élément individuel ou une tâche au sein d'une `Liste`.
 
 ---
 
@@ -119,11 +136,156 @@ npm start
 
 ```
 .
-├── backSable/           # Code source du backend (Spring Boot)
-├── FrontSable/          # Code source du frontend (Angular)
-├── jenkins/             # Configuration Jenkins (Dockerfile, casc.yaml)
+├── .gitignore
+├── .lingua
+├── docker-compose.yml
+├── Jenkinsfile
+├── new 1.txt
+├── package.json
+├── probleme.txt
+├── README.md
+├── .git/
+├── .vscode/
+├── backSable/           # Backend Spring Boot
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── .trigger
+│   ├── Dockerfile
+│   ├── Dockerfile.dev
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── pom.xml
+│   ├── README.md
+│   ├── .devcontainer/
+│   ├── .mvn/
+│   │   └── wrapper/
+│   │       └── maven-wrapper.properties
+│   ├── .vscode/
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   └── com/
+│       │   │       └── sable/
+│       │   │           └── sable/
+│       │   │               ├── SableApplication.java
+│       │   │               ├── WelcomeController.java
+│       │   │               ├── auth/        # Module d'authentification
+│       │   │               │   ├── adapter/ # Implémentations des ports (in/out)
+│       │   │               │   │   ├── config/ # Configurations de sécurité (ApplicationConfig, JwtAccessDeniedHandler, JwtAuthenticationEntryPoint, JwtAuthenticationFilter)
+│       │   │               │   │   ├── in/web/ # Adaptateurs d'entrée (AuthController, DTOs: AuthenticationRequest, AuthenticationResponse, RegisterRequest)
+│       │   │               │   │   └── out/persistence/ # Adaptateurs de sortie (UserPersistenceAdapter, Entités: UserEntity, Mappers: UserMapper, Repositories: UserJpaRepository)
+│       │   │               │   ├── application/ # Services d'application (AuthenticationService, JwtService)
+│       │   │               │   └── domain/  # Cœur du métier (Modèle: User, Ports: AuthUseCase, UserRepositoryPort)
+│       │   │               ├── notes/       # Module de gestion des notes (structure similaire à 'auth')
+│       │   │               │   ├── adapter/
+│       │   │               │   │   ├── in/web/ # NoteController
+│       │   │               │   │   └── out/persistence/ # NotePersistenceAdapter, NoteEntity, NoteMapper, NoteJpaRepository
+│       │   │               │   ├── application/ # NoteService
+│       │   │               │   └── domain/ # Note, NoteUseCase, NoteRepositoryPort
+│       │   │               └── pokeboard/   # Module de gestion des tableaux (structure similaire à 'auth')
+│       │   │                   ├── adapter/
+│       │   │                   │   ├── in/
+│       │   │                   │   │   └── web/
+│       │   │                   │   │       ├── TableauController.java
+│       │   │                   │   │       └── dto/
+│       │   │                   │   │           ├── CarteDTO.java
+│       │   │                   │   │           ├── ListeDetailDTO.java
+│       │   │                   │   │           └── TableauDetailDTO.java
+│       │   │                   │   └── out/
+│       │   │                   │       └── persistence/
+│       │   │                   │           ├── TableauPersistenceAdapter.java
+│       │   │                   │           ├── entity/
+│       │   │                   │           │   ├── CarteEntity.java
+│       │   │                   │           │   ├── ListeEntity.java
+│       │   │                   │           │   └── TableauEntity.java
+│       │   │                   │           ├── mapper/
+│       │   │                   │           │   ├── CarteMapper.java
+│       │   │                   │           │   ├── ListeMapper.java
+│       │   │                   │           │   └── TableauMapper.java
+│       │   │                   │           └── repository/
+│       │   │                   │               ├── CarteJpaRepository.java
+│       │   │                   │               ├── ListeJpaRepository.java
+│       │   │                   │               └── TableauJpaRepository.java
+│       │   │                   ├── application/ # TableauService
+│       │   │                   └── domain/ # Modèles: Carte, Liste, Tableau, Ports: TableauUseCase, TableauRepositoryPort
+│       │   └── resources/
+│       │       └── application.properties
+│       └── test/
+│           └── java/com/sable/sable/
+│               └── SableApplicationTests.java
 ├── docs/                # Documentation additionnelle du projet
-├── docker-compose.yml   # Fichier d'orchestration des conteneurs
-├── Jenkinsfile          # Définition du pipeline CI/CD
-└── README.md            # Ce fichier
+│   ├── CURRENT_STATUS.md
+│   ├── DECISIONS.md
+│   ├── gemini.md
+│   ├── IDEAS.md
+│   └── ROADMAP.md
+├── FrontSable/          # Frontend Angular
+│   ├── .editorconfig
+│   ├── .gitignore
+│   ├── .lingua
+│   ├── angular.json
+│   ├── Dockerfile
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── README.md
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.spec.json
+│   ├── .angular/
+│   ├── .devcontainer/
+│   ├── .vscode/
+│   ├── public/
+│   │   └── favicon.ico
+│   └── src/
+│       ├── index.html
+│       ├── main.ts
+│       ├── styles.scss
+│       ├── app/
+│       │   ├── app.config.ts
+│       │   ├── app.html
+│       │   ├── app.routes.ts
+│       │   ├── app.scss
+│       │   ├── app.spec.ts
+│       │   ├── app.ts
+│       │   ├── welcome.service.ts
+│       │   ├── features/
+│       │   │   ├── login/
+│       │   │   │   ├── login.html
+│       │   │   │   ├── login.scss
+│       │   │   │   ├── login.spec.ts
+│       │   │   │   └── login.ts
+│       │   │   ├── notes-signals/
+│       │   │   │   ├── notes-signals.component.html
+│       │   │   │   ├── notes-signals.component.scss
+│       │   │   │   └── notes-signals.component.ts
+│       │   │   └── register/
+│       │   │       ├── register.html
+│       │   │       ├── register.scss
+│       │   │       ├── register.spec.ts
+│       │   │       └── register.ts
+│       │   └── shared/
+│       │       ├── guards/
+│       │       │   ├── auth-guard.spec.ts
+│       │       │   ├── auth-guard.ts
+│       │       │   └── auth.guard.ts
+│       │       ├── interceptors/
+│       │       │   ├── jwt-interceptor.spec.ts
+│       │       │   ├── jwt-interceptor.ts
+│       │       │   └── jwt.interceptor.ts
+│       │       ├── models/
+│       │       │   ├── auth.model.ts
+│       │       │   └── note.model.ts
+│       │       └── services/
+│       │           ├── auth.service.ts
+│       │           ├── auth.spec.ts
+│       │           ├── auth.ts
+│       │           └── note.service.ts
+│       └── assets/
+│           └── i18n/
+│               └── fr-FR.json
+├── jenkins/             # Configuration Jenkins
+│   ├── casc.yaml
+│   ├── Dockerfile
+│   └── plugins.txt
+└── probleme.txt
 ```
