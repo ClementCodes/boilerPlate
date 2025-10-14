@@ -6,17 +6,16 @@ services:
     environment:
       - POSTGRES_DB=sable
       - POSTGRES_USER=sable
-      - POSTGRES_PASSWORD=test # Laissez-le sur test pour l'instant
-      - POSTGRES_HOST_AUTH_METHOD=trust # <<< AJOUTEZ CETTE LIGNE
+      - POSTGRES_PASSWORD=sable
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   backend:
     build:
       context: backSable
-      dockerfile: Dockerfile.dev # Nouveau : Utilise le Dockerfile de développement
+      dockerfile: Dockerfile.dev
     image: pokes-backend
     container_name: pokes-backend
     restart: unless-stopped
@@ -24,16 +23,15 @@ services:
       - db
     ports:
       - "8081:8080"
-      - "5005:5005" # Port pour le débogage
-    volumes: # Nouveau : Montage du volume pour le hot-reloading
-      - ./backSable:/app # Le dossier backSable est monté dans /app
-      - /app/target # Exclut le dossier target du montage pour éviter des problèmes de synchronisation
+      - "5005:5005"
+    volumes:
+      - ./backSable:/app
+      - /app/target
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
       - SPRING_DATASOURCE_USERNAME=sable
-      # VVVVVV MODIFIEZ LA LIGNE CI-DESSOUS VVVVVV
-      - SPRING_DATASOURCE_PASSWORD=test
-    command: mvn spring-boot:run # Nouveau : Commande pour lancer l'application via Maven
+      - SPRING_DATASOURCE_PASSWORD=sable
+    command: mvn spring-boot:run
 
   frontend:
     build:
@@ -42,11 +40,13 @@ services:
     container_name: pokes-frontend
     restart: unless-stopped
     ports:
-      - "4200:4200" # Mappe le port 4200 du conteneur au port 4200 de l'hôte
+      - "4200:4200"
     volumes:
-      - ./FrontSable:/app # Monte votre dossier local FrontSable dans /app du conteneur
-      - /app/node_modules # Exclut node_modules du montage pour éviter des problèmes
-    command: npm start -- --host 0.0.0.0 --poll 2000 # Lance le serveur de dev Angular avec détection des changements
+      - ./FrontSable:/app
+      - /app/node_modules
+    # --- MODIFICATION CI-DESSOUS ---
+    # On utilise "npm start" qui sait où trouver "ng serve".
+    command: npm start -- --host 0.0.0.0 --poll 2000
 
   jenkins:
     build:
@@ -56,14 +56,13 @@ services:
     image: pokes-jenkins
     container_name: jenkins
     restart: unless-stopped
-    environment: # <<< AJOUTEZ CETTE SECTION
+    environment:
       - JAVA_OPTS=-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
       - CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
       - GITLAB_USERNAME=${GITLAB_USERNAME}
       - GITLAB_TOKEN=${GITLAB_TOKEN}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - ADMIN_USERNAME=${ADMIN_USERNAME}
-
     ports:
       - "8080:8080"
       - "50000:50000"
@@ -75,4 +74,3 @@ services:
 
 volumes:
   postgres_data:
-
