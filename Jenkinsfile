@@ -1,4 +1,4 @@
-// Jenkinsfile (Declarative Pipeline)
+// Jenkinsfile (Declarative Pipeline) - Version Améliorée
 pipeline {
     agent any
 
@@ -9,44 +9,61 @@ pipeline {
             }
         }
 
-        // Étape renommée pour plus de clarté
-        stage('Build Backend (No Tests)') {
-            steps {
-                dir('backSable') {
-                    sh 'chmod +x mvnw'
-                    // Ajout de -DskipTests pour sauter les tests
-                    sh './mvnw clean install -DskipTests'
+        // --- On lance les builds en parallèle pour gagner du temps ---
+        stage('Build Applications') {
+            parallel {
+                stage('Build & Test Backend') {
+                    steps {
+                        // On se place dans le dossier du backend
+                        dir('backSable') {
+                            sh 'chmod +x mvnw'
+                            // On utilise 'verify' pour nettoyer, compiler ET lancer les tests.
+                            // C'est la commande la plus complète et la bonne pratique.
+                            sh './mvnw clean verify'
+                        }
+                    }
+                    post {
+                        // On archive les résultats des tests du backend
+                        always {
+                           junit 'backSable/target/surefire-reports/TEST-*.xml'
+                        }
+                    }
+                }
+                stage('Build Frontend') {
+                    steps {
+                        // On se place dans le dossier du frontend
+                        dir('FrontSable') {
+                            sh 'npm install'
+                            sh 'npm run build'
+                        }
+                    }
                 }
             }
         }
-
-        stage('Build Frontend') {
-            steps {
-                dir('FrontSable') {
-                    sh 'npm install'
-                    sh 'npm run build'
-                }
-            }
-        }
+        // --- Fin des builds parallèles ---
 
         stage('Build Docker Images') {
             steps {
-                sh 'docker-compose build backend frontend'
+                // Cette étape ne change pas, elle est correcte.
+                // docker-compose va utiliser les .jar et les fichiers statiques
+                // créés dans les étapes précédentes.
+                sh 'docker-compose build'
             }
         }
 
         stage('Deploy Services') {
             steps {
-                sh 'docker-compose up -d --no-deps backend frontend'
+                // Cette étape ne change pas. On déploie les nouvelles images.
+                sh 'docker-compose up -d'
             }
         }
     }
 
     post {
-        // S'exécute toujours à la fin du pipeline.
         always {
             echo 'Pipeline terminé.'
-            // La ligne junit a été supprimée car aucun rapport de test n'est généré.
+            // On peut aussi ajouter un nettoyage du workspace si besoin
+            // cleanWs()
         }
     }
 }
