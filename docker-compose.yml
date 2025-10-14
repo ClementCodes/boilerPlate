@@ -6,12 +6,11 @@ services:
     environment:
       - POSTGRES_DB=sable
       - POSTGRES_USER=sable
-      - POSTGRES_PASSWORD=test
-      - POSTGRES_HOST_AUTH_METHOD=trust
+      - POSTGRES_PASSWORD=sable
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   backend:
     build:
@@ -31,7 +30,7 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
       - SPRING_DATASOURCE_USERNAME=sable
-      - SPRING_DATASOURCE_PASSWORD=test
+      - SPRING_DATASOURCE_PASSWORD=sable
     command: mvn spring-boot:run
 
   frontend:
