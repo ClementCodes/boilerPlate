@@ -80,7 +80,6 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       # CORRECTION : On monte le dossier DSL dans un chemin stable
       - ./dsl:/usr/share/jenkins/ref/dsl
-    user: "root"
 
 # CORRECTION : DÉCLARATION DES VOLUMES NOMMÉS
 volumes:

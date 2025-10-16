@@ -18,6 +18,9 @@ RUN apt-get update && \
 RUN curl -L "https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
     chmod +x /usr/local/bin/docker-compose
 
+# Ajoute l'utilisateur jenkins au groupe docker pour lui permettre de lancer des conteneurs
+RUN usermod -aG docker jenkins
+
 USER jenkins
 
 # Installer les plugins
