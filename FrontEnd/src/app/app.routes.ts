@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
 import { NotesSignalsComponent } from './features/notes-signals/notes-signals.component';
 import { AuthGuard } from './shared/guards/auth.guard';
-import { LoginComponent } from './features/login/login';
-import { RegisterComponent } from './features/register/register';
+
+import { RegisterComponent } from './features/register/register.component';
 import { Parent } from './features/learning/parent/parent';
+import { LoginComponent } from './features/login/login.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },

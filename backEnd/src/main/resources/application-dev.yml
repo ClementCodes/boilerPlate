@@ -1,0 +1,19 @@
+# Fichier de configuration pour le profil "dev" (activé via docker-compose)
+server:
+  port: 8080 # Port interne au conteneur
+
+spring:
+  jpa:
+    hibernate:
+      # 'update' est ok pour le dev, on verra pour la prod plus tard avec Flyway
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true # Pour un SQL plus lisible dans les logs
+
+# Configuration JWT (les valeurs sont injectées par docker-compose)
+application:
+  security:
+    jwt:
+      secret-key: ${APPLICATION_SECURITY_JWT_SECRET_KEY}
+      expiration: ${APPLICATION_SECURITY_JWT_EXPIRATION}

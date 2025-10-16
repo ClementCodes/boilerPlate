@@ -1,0 +1,14 @@
+# frontend/Dockerfile.dev
+# Ce Dockerfile est spécifiquement pour l'environnement de DÉVELOPPEMENT.
+
+FROM node:20-alpine
+WORKDIR /app
+
+# Copier les fichiers de dépendances et les installer
+COPY package*.json ./
+RUN npm install
+
+# Copier le reste du code de l'application
+COPY . .
+
+EXPOSE 4200
