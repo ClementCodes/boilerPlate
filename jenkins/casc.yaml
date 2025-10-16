@@ -1,5 +1,3 @@
-# jenkins/casc.yaml
-
 credentials:
   system:
     domainCredentials:
@@ -23,27 +21,25 @@ jenkins:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
 
-security:
-  scriptApproval:
-    approvedSignatures:
-      - "method org.jenkinsci.plugins.jobdsl.dsl.helpers.ScmContext scm groovy.lang.Closure"
-      - "method org.jenkinsci.plugins.jobdsl.dsl.helpers.scm.GitScmContext remote groovy.lang.Closure"
-      - "method org.jenkinsci.plugins.jobdsl.dsl.jobs.WorkflowJob definition groovy.lang.Closure"
-      - "method org.jenkinsci.plugins.jobdsl.dsl.helpers.workflow.WorkflowDefinitionContext cpsScm groovy.lang.Closure"
-      - "method org.jenkinsci.plugins.jobdsl.dsl.helpers.workflow.CpsScmContext scm groovy.lang.Closure"
+# jenkins/casc.yaml
+# ... (la partie credentials et securityRealm ne change pas) ...
+
+# ... (la partie credentials et securityRealm reste la même) ...
 
 jobs:
   - script: |
       job('seed-job') {
-        description('Job qui crée tous les autres pipelines à partir du fichier DSL.')
+        description('Job qui crée tous les autres pipelines à partir des scripts DSL.')
         steps {
           dsl {
-            external('dsl/pipeline.groovy')
+            // CORRECTION : On utilise le chemin absolu et fiable monté par le volume
+            targets('/usr/share/jenkins/ref/dsl/pipeline.groovy')
             removeAction('DELETE')
             ignoreExisting(true)
           }
         }
         triggers {
+          // Relance ce job à chaque démarrage de Jenkins pour assurer la cohérence
           cron('@reboot')
         }
       }

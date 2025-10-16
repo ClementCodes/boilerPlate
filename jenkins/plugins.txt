@@ -1,3 +1,4 @@
+# plugins.txt (version minimale stable pour ton usage)
 maven-plugin
 nodejs:latest
 configuration-as-code:latest
@@ -10,4 +11,3 @@ git:latest
 git-client:latest
 dashboard-view:latest
 pipeline-stage-view:latest
-script-security:latest

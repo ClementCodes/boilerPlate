@@ -17,7 +17,7 @@ pipeline {
         stage('Test Backend') {
             steps {
                 echo 'Lancement des tests unitaires et intégration du backend...'
-                dir('backEnd') {
+                dir('backSable') {
                     sh 'chmod +x mvnw'
                     // La commande 'verify' compile, exécute les tests, et package l'application.
                     // C'est la commande standard pour une étape de CI.
@@ -30,7 +30,7 @@ pipeline {
         stage('Test Frontend') {
             steps {
                 echo 'Lancement des tests unitaires du frontend...'
-                dir('FrontEnd') {
+                dir('FrontSable') {
                     sh 'npm install'
                     // L'option --watch=false est cruciale pour que la commande se termine en CI
                     // L'option --browsers=ChromeHeadless lance les tests dans un navigateur sans interface graphique
@@ -65,7 +65,7 @@ pipeline {
             echo 'Nettoyage du workspace...'
             // Publie les résultats des tests JUnit générés par Maven
             // Cela vous donnera un onglet "Test Result" dans Jenkins avec les détails
-            junit 'backEnd/target/surefire-reports/**/*.xml'
+            junit 'backSable/target/surefire-reports/**/*.xml'
             
             // Supprime les conteneurs et réseaux Docker pour garder un environnement propre
             // (Optionnel, à commenter si vous voulez inspecter les conteneurs après un run)
