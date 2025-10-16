@@ -7,7 +7,7 @@ credentials:
               id: "gitlab-token"
               username: "${GITLAB_USERNAME}"
               password: "${GITLAB_TOKEN}"
-              description: "GitLab token (as password) for repository access"
+              description: "GitLab token for repository access"
 
 jenkins:
   securityRealm:
@@ -21,23 +21,25 @@ jenkins:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
 
+# jenkins/casc.yaml
+# ... (la partie credentials et securityRealm ne change pas) ...
+
+# ... (la partie credentials et securityRealm reste la même) ...
+
 jobs:
   - script: |
-      pipelineJob('pokes-pipeline') {
-        description('...')
-        definition {
-          cpsScm {
-            scm {
-              git {
-                remote {
-                  url('https://gitlab.com/clementwork/pokes.git')
-                  // La correction est ici : credentialsId -> credentials
-                  credentials('gitlab-token')
-                }
-                branches('develop')
-              }
-            }
-            scriptPath('Jenkinsfile')
+      job('seed-job') {
+        description('Job qui crée tous les autres pipelines à partir des scripts DSL.')
+        steps {
+          dsl {
+            // CORRECTION : On utilise le chemin absolu et fiable monté par le volume
+            targets('/usr/share/jenkins/ref/dsl/pipeline.groovy')
+            removeAction('DELETE')
+            ignoreExisting(true)
           }
+        }
+        triggers {
+          // Relance ce job à chaque démarrage de Jenkins pour assurer la cohérence
+          cron('@reboot')
         }
       }

@@ -1,14 +1,13 @@
+# plugins.txt (version minimale stable pour ton usage)
 maven-plugin
-nodejs
-configuration-as-code
-job-dsl
-# Pour gérer les pipelines (ce qui manquait)
+nodejs:latest
+configuration-as-code:latest
+job-dsl:latest
 workflow-aggregator:latest
-
-# Pour se connecter à Git
+workflow-job:latest
+scm-api:latest
+workflow-scm-step:latest
 git:latest
-
-# Pour améliorer la visualisation
+git-client:latest
 dashboard-view:latest
-blueocean:latest
 pipeline-stage-view:latest
