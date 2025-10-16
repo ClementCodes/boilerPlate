@@ -1,0 +1,11 @@
+# Fichier de configuration principal (valeurs par défaut et communes)
+spring:
+  # Nom de l'application (bonne pratique)
+  application:
+    name: sable-app
+
+# Configuration du logging (repris de votre ancien fichier)
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE

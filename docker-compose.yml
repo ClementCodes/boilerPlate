@@ -1,76 +1,86 @@
+# ======================================================================
+# NOTE DE DÉPANNAGE :
+# Si des variables .env semblent manquantes, lancez la commande avec :
+# docker-compose --env-file .env up --build
+# ======================================================================
+# ======================================================================
+# NOTE DE DÉPANNAGE :
+# Si des variables .env semblent manquantes, lancez la commande avec :
+# docker-compose --env-file .env up --build
+# ======================================================================
 services:
   db:
     image: postgres:16.3-alpine
-    container_name: pokes-db
     restart: unless-stopped
     environment:
-      - POSTGRES_DB=sable
-      - POSTGRES_USER=sable
-      - POSTGRES_PASSWORD=sable
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5433:5432"
+      - "${DB_PORT_HOST}:5432"
 
   backend:
     build:
-      context: backSable
+      context: ./backend
       dockerfile: Dockerfile.dev
-    image: pokes-backend
-    container_name: pokes-backend
+    image: boilerplate/backend
     restart: unless-stopped
     depends_on:
       - db
     ports:
-      - "8081:8080"
+      - "${BACKEND_PORT_HOST}:8080"
       - "5005:5005"
     volumes:
-      - ./backSable:/app
+      - ./backend:/app
       - /app/target
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sable
-      - SPRING_DATASOURCE_USERNAME=sable
-      - SPRING_DATASOURCE_PASSWORD=sable
-    command: mvn spring-boot:run
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/${POSTGRES_DB}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      - APPLICATION_SECURITY_JWT_SECRET_KEY=${JWT_SECRET}
+      - APPLICATION_SECURITY_JWT_EXPIRATION=${JWT_EXPIRATION}
+    command: ./mvnw spring-boot:run
 
   frontend:
     build:
-      context: FrontSable
-    image: pokes-frontend
-    container_name: pokes-frontend
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    image: boilerplate/frontend
     restart: unless-stopped
     ports:
-      - "4200:4200"
+      - "${FRONTEND_PORT_HOST}:4200"
     volumes:
-      - ./FrontSable:/app
+      - ./frontend:/app
       - /app/node_modules
-    # --- MODIFICATION CI-DESSOUS ---
-    # On utilise "npm start" qui sait où trouver "ng serve".
     command: npm start -- --host 0.0.0.0 --poll 2000
 
   jenkins:
     build:
-      context: jenkins
-      args:
-        DOCKER_GID: ${DOCKER_GID:-999}
-    image: pokes-jenkins
-    container_name: jenkins
+      # CORRECTION : Pointer vers le bon dossier pour le build de Jenkins
+      context: ./jenkins
+      dockerfile: Dockerfile
     restart: unless-stopped
+    ports:
+      # Assurez-vous d'avoir JENKINS_PORT_HOST=8080 dans votre .env
+      - "${JENKINS_PORT_HOST}:8080"
+      - "50000:50000"
     environment:
-      - JAVA_OPTS=-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
       - CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
+      - ADMIN_USERNAME=${ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - GITLAB_USERNAME=${GITLAB_USERNAME}
       - GITLAB_TOKEN=${GITLAB_TOKEN}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
-      - ADMIN_USERNAME=${ADMIN_USERNAME}
-    ports:
-      - "8080:8080"
-      - "50000:50000"
     volumes:
-      - ./jenkins_data:/var/jenkins_home
+      - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
-      - .:/var/jenkins_home/workspace/pokes
-    user: "root:docker"
+      # CORRECTION : On monte le dossier DSL dans un chemin stable
+      - ./dsl:/usr/share/jenkins/ref/dsl
+    user: "root"
 
+# CORRECTION : DÉCLARATION DES VOLUMES NOMMÉS
 volumes:
   postgres_data:
+  jenkins_home:
