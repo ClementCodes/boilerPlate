@@ -1,3 +1,5 @@
+# jenkins/casc.yaml
+
 credentials:
   system:
     domainCredentials:
@@ -21,25 +23,37 @@ jenkins:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
 
-# jenkins/casc.yaml
-# ... (la partie credentials et securityRealm ne change pas) ...
-
-# ... (la partie credentials et securityRealm reste la même) ...
-
 jobs:
   - script: |
+      // ✅ CORRECTION FINALE : Le script DSL est directement intégré ici
       job('seed-job') {
         description('Job qui crée tous les autres pipelines à partir des scripts DSL.')
         steps {
           dsl {
-            // CORRECTION : On utilise le chemin absolu et fiable monté par le volume
-            targets('/usr/share/jenkins/ref/dsl/pipeline.groovy')
+            // Le contenu de pipeline.groovy est collé ici
+            scriptText = """
+            pipelineJob('pokes-pipeline') {
+                definition {
+                    cpsScm {
+                        scm {
+                            git {
+                                remote {
+                                    url('https://gitlab.com/clementwork/pokes.git')
+                                    credentials('gitlab-token')
+                                }
+                                branch('*/main')
+                            }
+                        }
+                        scriptPath('Jenkinsfile')
+                    }
+                }
+            }
+            """
             removeAction('DELETE')
             ignoreExisting(true)
           }
         }
         triggers {
-          // Relance ce job à chaque démarrage de Jenkins pour assurer la cohérence
           cron('@reboot')
         }
       }

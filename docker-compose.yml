@@ -67,7 +67,9 @@ services:
       # Assurez-vous d'avoir JENKINS_PORT_HOST=8080 dans votre .env
       - "${JENKINS_PORT_HOST}:8080"
       - "50000:50000"
+    env_file: .env
     environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
       - CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
       - ADMIN_USERNAME=${ADMIN_USERNAME}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
